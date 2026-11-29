@@ -1,0 +1,180 @@
+\chapter{Design und Implementierung der Sphagnum-Box}\label{chapter:design}
+
+\section{Zielsetzung und Vorgehen}\label{sec:design_ziel}
+
+Ziel dieses Kapitels ist die Darstellung des Artefakts, das in der Aktivität Design und Entwicklung entsteht.\footcite[Vgl.][S.~46]{peffersDesignScienceResearch2007}
+Ausgangspunkt sind die Anforderungen aus Abschnitt~\ref{sec:anforderungen}.
+Zunächst wird das Regelkonzept anhand der Literatur geprüft.
+Anschließend werden Architektur und Regelkonzept beschrieben.
+Abschließend werden die Implementierung und die Iterationen dargestellt, die dem Designzyklus nach Hevner entsprechen.\footcite[Vgl.][S.~88]{hevnerThreeCycleView}
+
+Vor dem Bau entwarf das Team drei Varianten als Handskizzen (Anhang~\ref{anh:skizzen}): eine isolierte Kühlbox mit Zerstäuber, eine günstige Eurobox mit Tropfbewässerung und eine durchsichtige Box ohne Beleuchtung im Halbschatten.
+In keinem der Entwürfe wird der Wasserstand gemessen oder geregelt, in zwei von ihnen wird von Hand gewässert.
+Der umgesetzte Prototyp übernimmt Beleuchtung, Lüfter und Vernebler, ergänzt aber die Messung und Regelung des Wasserstands, da die Wasserversorgung das Wachstum am stärksten bestimmt (Abschnitt~\ref{sec:faktoren}).
+
+\section{Literaturbasierte Prüfung des Regelkonzepts}\label{sec:regelkonzept_pruefung}
+
+Für den Wasserstand übernimmt der Prototyp das Prinzip, das auf Produktionsflächen im Feld eingesetzt wird.
+Dort schalten Pumpen über Sensoren bei voreingestellten Mindest- und Höchstwasserständen.\footcite[Vgl.][S.~7]{instituteofbotanyandlandscapeecologygreifswalduniversitypartnerinthegreifswaldmirecentregermanySphagnumFarmingSpecies2017}
+Eine solche einfache Regelung je Bewässerungseinheit gilt als zuverlässiger und günstiger als eine zentrale elektronische Steuerung.\footcite[Vgl.][S.~7]{instituteofbotanyandlandscapeecologygreifswalduniversitypartnerinthegreifswaldmirecentregermanySphagnumFarmingSpecies2017}
+Der Prototyp überträgt diese Zweipunktregelung mit festem Mindest- und Zielwert in den Labormaßstab.
+Abweichend von der Empfehlung, den Wasserstand mit dem Wachstum des Mooses anzuheben,\footcite[Vgl.][S.~394]{gaudigSphagnumGrowthSaturation2020} arbeitet der Prototyp mit einem festen Zielwert.
+Diese Vereinfachung ist aufgrund der kurzen Betriebsdauer vertretbar.
+Da auch ein Überfluten der Köpfchen schadet,\footcite[Vgl.][S.~1]{liuWaterTabletemperatureSynergy2026} wird die Wassermenge je Durchlauf begrenzt.
+
+Für die Luftfeuchte ersetzt ein Vernebler das tägliche Besprühen, mit dem Laborstudien die Oberfläche des Mooses feucht halten.\footcites[Vgl.][S.~4]{sunBalancingSolarIrradiance2025}[S.~4]{liuWaterTabletemperatureSynergy2026}
+Die laufende Messung mit kostengünstigen Sensoren und die Alarmierung bei Abweichungen orientieren sich am System von Grindstaff et al.\footcite[Vgl.][S.~1]{grindstaffAffordableRemoteMonitoring2019}
+Entsprechend den Anforderungen A4 und A5 überwacht der Prototyp zusätzlich, ob Sensoren und Dienste Werte liefern.
+
+\section{Architektur und Regelkonzept}\label{sec:architektur}
+
+Den Kern des Prototyps bildet ein Raspberry Pi~5, der Sensoren ausliest, Aktoren schaltet und die Messwerte speichert.
+Die Lufttemperatur und die relative Luftfeuchte erfasst ein DHT22, den Luftdruck ein BMP280, die CO\textsubscript{2}-Konzentration ein MH-Z19B und die Beleuchtungsstärke ein BH1750.
+Der Wasserstand wird über einen kapazitiven Grove-Wasserstandssensor mit 20 Kontaktflächen in Schritten von 5\,mm gemessen.
+Über Relais werden ein Vernebler, ein Lüfter, eine Beleuchtung aus Light-Emitting Diodes (LEDs) und eine Pumpe geschaltet.
+Komponenten und Verkabelung sind in Anhang~\ref{anh:schaltplan} dokumentiert, der Quellcode in Anhang~\ref{anh:quellcode}.
+Abbildung~\ref{fig:architektur} zeigt das Zusammenspiel der Komponenten, Abbildung~\ref{fig:box} den Aufbau der Box und das Moos im Behälter, Abbildung~\ref{fig:blender} ein 3D-Modell der Box.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{graphics/systemaufbau.png}
+\caption[Systemaufbau der Sphagnum-Box mit Sensoren, Aktoren und Datenfluss]{Systemaufbau der Sphagnum-Box mit Sensoren, Aktoren und Datenfluss\footnotemark}
+\label{fig:architektur}
+\end{figure}
+\footnotetext{Eigene Darstellung mit Bildern der Komponenten von Joy-IT, Seeed Studio, 52Pi und AZ-Delivery.}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.5\textwidth}
+\centering
+\includegraphics[width=\textwidth]{graphics/box_aufbau.jpg}\\[0.3em]
+{\small (a) Aufbau der Box}
+\end{minipage}\hspace{0.04\textwidth}
+\begin{minipage}[b]{0.37\textwidth}
+\centering
+\includegraphics[width=\textwidth]{graphics/moos_draufsicht.jpg}\\[0.3em]
+{\small (b) \textit{Sphagnum centrale} am 25.11.2026}
+\end{minipage}
+\caption[Sphagnum-Box mit Moosbehälter, Wasserstandssensor, Klimasensoren, Lüfter und LED-Beleuchtung (a) sowie Draufsicht auf das Moos (b)]{Sphagnum-Box mit Moosbehälter, Wasserstandssensor, Klimasensoren, Lüfter und LED-Beleuchtung (a) sowie Draufsicht auf das Moos (b)\footnotemark}
+\label{fig:box}
+\end{figure}
+\footnotetext{Eigene Fotos.}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.485\textwidth}
+\centering
+\includegraphics[width=\textwidth]{graphics/box_blender_gesamt.png}\\[0.3em]
+{\small (a) Gesamtansicht mit abgehobener Deckelplatte}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.485\textwidth}
+\centering
+\includegraphics[width=\textwidth]{graphics/box_blender_elektronik.png}\\[0.3em]
+{\small (b) Elektronik auf der Deckelplatte}
+\end{minipage}
+\caption[3D-Modell der Sphagnum-Box mit Moosbehälter, Pumpe und Vernebler (a) sowie Raspberry Pi, Relaismodulen und Spannungswandler (b)]{3D-Modell der Sphagnum-Box mit Moosbehälter, Pumpe und Vernebler (a) sowie Raspberry Pi, Relaismodulen und Spannungswandler (b)\footnotemark}
+\label{fig:blender}
+\end{figure}
+\footnotetext{Eigene Darstellung in Blender.}
+
+Die Software besteht aus drei Diensten, die beim Start des Systems automatisch geladen werden.
+Abbildung~\ref{fig:software} zeigt diese Dienste und den Weg der Messdaten bis zur Alarmierung.
+Der Dienst zur Messung liest die Klimasensoren alle 10~Sekunden und den Wasserstand alle 10~Minuten aus und stellt die Werte über eine Schnittstelle bereit.
+Die Zeitreihendatenbank Prometheus fragt diese Werte regelmäßig ab und speichert sie.
+Grafana stellt die Daten in einem Dashboard dar und sendet bei Grenzwertverletzungen oder Ausfällen Alarme an einen Discord-Kanal.
+Da das Team nicht täglich im Labor ist, soll so jedes Mitglied Abweichungen und Ausfälle auf dem Smartphone erfahren und zeitnah eingreifen können, ohne das Dashboard laufend zu beobachten.
+Grafana läuft dabei in einem Docker-Container, ebenso wie eine InfluxDB, die im Betrieb jedoch nicht genutzt wurde.
+Ein zeitgesteuerter Auftrag exportiert die Messwerte täglich in Minutenauflösung als Datei im Format Comma-Separated Values (CSV), ein weiterer nimmt dreimal täglich ein Foto auf.
+
+Der Dienst zur Steuerung regelt das Klima in der Box.
+Der Vernebler schaltet sich bei einer Luftfeuchte unter 80\,\% ein und ab 85\,\% wieder aus.
+Er läuft höchstens 30~Sekunden am Stück und pausiert danach 60~Sekunden, damit sich der Nebel verteilt.
+Die Beleuchtung ist täglich von 7 bis 19~Uhr eingeschaltet.
+Der Lüfter kühlt die Box oberhalb von 25\,°C und schaltet unterhalb von 24\,°C wieder ab.
+
+Die Wasserstandsregelung übernimmt ein eigener Dienst, der stündlich prüft.
+Liegt der Wasserstand bei 50\,mm oder darunter, gibt die Pumpe Stöße von je 2~Sekunden ab, die nach Kalibrierung jeweils etwa 53\,ml entsprechen.
+Nach jedem Stoß wartet die Regelung 60~Sekunden und misst erneut, bis der Zielwert von 55\,mm erreicht ist.
+Zum Schutz vor einem Überfluten sind zwei Grenzen implementiert.
+Pro Durchlauf sind höchstens vier Stöße erlaubt und innerhalb von 24~Stunden höchstens sechs.
+Wird der Zielwert nach vier Stößen nicht erreicht, sperrt sich die Bewässerung bis zu einem Neustart und meldet, dass eine Prüfung erforderlich ist.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{graphics/software_architektur.png}
+\caption[Dienste und Datenfluss der Sphagnum-Box]{Dienste und Datenfluss der Sphagnum-Box\footnotemark}
+\label{fig:software}
+\end{figure}
+\footnotetext{Eigene Darstellung.}
+
+Die Materialkosten des Prototyps betragen etwa 250\,€, wie Tabelle~\ref{tab:kosten} zeigt.
+Sie liegen damit deutlich unter den Kosten des Mesokosmos von Mulot et al., dessen Aufbau unter 10.000\,USD kostete.\footcite[Vgl.][S.~5]{Mulotetal2015pdf}
+Kommerzielle Systeme zur Überwachung von Wachstumskammern kosten zwischen 10.000 und über 1.000.000\,USD.\footcite[Vgl.][S.~2]{grindstaffAffordableRemoteMonitoring2019}
+Allein ein hochpräzises Analysegerät für CO\textsubscript{2} kann je Standort über 100.000\,USD kosten.\footcite[Vgl.][S.~2383]{Martinetal2017pdf}
+Der Vergleich ist nur eingeschränkt möglich, da diese Systeme größer sind und genauer messen.
+
+\begin{table}[htbp]
+\centering
+\caption{Materialkosten und geschätzter Energiebedarf des Prototyps}
+\label{tab:kosten}
+\small
+\begin{tabular}{@{}p{6.2cm}r@{\hspace{1.2cm}}p{4.2cm}r@{}}
+\toprule
+\multicolumn{2}{@{}l}{Materialkosten} & \multicolumn{2}{l@{}}{Energiebedarf pro Tag (Schätzung)}\\
+\midrule
+Raspberry Pi~5 und Zubehör & 100\,€ & LED-Beleuchtung, 5 bis 10\,W, 12\,h & 60 bis 120\,Wh\\
+Fünf Sensoren und Kamera & 60\,€ & Raspberry Pi~5, ca.\ 4\,W, 24\,h & 96\,Wh\\
+Aktoren und Relais & 40\,€ & Sensoren und Relais & 12\,Wh\\
+Verkabelung und Stromversorgung & 30\,€ & Vernebler, Pumpe, Verluste & 38\,Wh\\
+Box und Aufbau & 17\,€ & & \\
+\midrule
+Gesamt & ca.\ 250\,€ & Gesamt & 0,21 bis 0,27\,kWh\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Der Energiebedarf wird nicht gemessen, sondern aus typischen Leistungsaufnahmen und Laufzeiten der Komponenten abgeschätzt.
+Er liegt bei etwa 0,21 bis 0,27\,kWh pro Tag.
+Den größten Anteil haben die LED-Beleuchtung und der Raspberry Pi, der rund um die Uhr läuft.
+Pumpe und Vernebler fallen kaum ins Gewicht, da sie nur kurz und selten eingeschaltet werden.
+
+\section{Implementierung und Iterationen}\label{sec:implementierung}
+
+Die Pumpe wurde am 29.10.2026 kalibriert, das Moos am 30.10.2026 in die Box eingesetzt.
+Während des Aufbaus traten Probleme auf, die zu Änderungen am Artefakt führten und als formative Evaluationen gelten.\footcite[Vgl.][S.~78]{venableFEDSFrameworkEvaluation2016}
+Tabelle~\ref{tab:iterationen} fasst sie zusammen, das vollständige Ereignisprotokoll enthält Anhang~\ref{anh:ereignisprotokoll}.
+
+\begin{table}[htbp]
+\centering
+\caption{Iterationen während Aufbau und Inbetriebnahme}
+\label{tab:iterationen}
+\small
+\begin{tabular}{@{}p{1.6cm}p{4.2cm}p{3.8cm}p{4.2cm}@{}}
+\toprule
+Datum & Problem & Ursache & Änderung\\
+\midrule
+31.10. & Wasserstandssensor zeigt zu niedrige Werte & fehlerhafte Auswertung der Kontaktflächen & Auswertung der Kontaktflächen angepasst\\
+02.11. & Wasserstandssensor zeigt zu hohe Werte & Tropfen des Verneblers auf den oberen Kontaktflächen & Zählung von unten mit Abbruch nach zwei trockenen Flächen, Schwellenwert gesenkt, Median aus fünf Messungen\\
+02.11. & Bewässerung startet nicht & Wartezeit vor dem Start länger als die Startfrist des Systems & Startfrist erhöht\\
+02.11. & Überflutung durch acht Pumpstöße in Folge & keine Begrenzung der Stöße & Grenzen von vier Stößen je Durchlauf und sechs je Tag, Sperre\\
+02.11. & Luftfeuchte nur 42 bis 73\,\% & Öffnungen im Gehäuse & Öffnungen abgedichtet\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In den ersten beiden Iterationen lieferte der Wasserstandssensor zunächst zu niedrige und danach zu hohe Werte.
+Ein Test in einem Glas mit 60\,mm Wasser zeigte eine fehlerhafte Auswertung der Kontaktflächen, später schlugen sich Tropfen aus dem Vernebler auf den oberen Flächen nieder.
+Die Auswertung zählt seitdem die Flächen von unten und bricht nach zwei aufeinanderfolgenden trockenen Flächen ab.
+Zugleich wurde der Schwellenwert, ab dem eine Fläche als nass gilt, von 100 auf 50 gesenkt, damit schwach benetzte Flächen erkannt werden.
+Jeder Messwert wird zudem als Median aus fünf Einzelmessungen gebildet, um Ausreißer zu glätten.
+
+In der dritten Iteration überschritt eine Wartezeit von 120~Sekunden die Startfrist des Systems von 90~Sekunden, sodass der Bewässerungsdienst erst nach deren Erhöhung am 02.11.2026 um 13:20~Uhr lief.
+
+In der vierten Iteration gab die Pumpe am selben Tag um 14:55~Uhr acht Stöße in Folge ab, sodass die Box überflutete und Wasser von Hand entnommen werden musste.
+Seit 15:42~Uhr begrenzen die beschriebenen Sicherheitsgrenzen die Zahl der Stöße.
+Diese Iteration zeigt einen Zielkonflikt.
+Die Grenzen schützen vor Überflutung, können bei einem stark gesunkenen Wasserstand aber zur Sperre statt zum vollständigen Nachfüllen führen.\footnote{Formuliert mit Claude Opus 5.5 (Anthropic) am 29.11.2026.}
+
+In der fünften Iteration erreichte die Luftfeuchte trotz Vernebler nur etwa 42 bis 73\,\%, bis Öffnungen im Gehäuse am 02.11.2026 abgedichtet wurden.
+Ab dem 04.11.2026 lag der Tagesmedian der Luftfeuchte bei etwa 80\,\% und darüber.
+

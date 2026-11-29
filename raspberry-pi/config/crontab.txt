@@ -1,0 +1,2 @@
+0 9,12,17 * * * /home/admin/sensoren/foto.sh
+10 0 * * * cd /home/admin && /usr/bin/python3 /home/admin/sensoren/export_prometheus.py >> /home/admin/daten/export.log 2>&1

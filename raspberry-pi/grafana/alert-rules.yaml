@@ -1,0 +1,337 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: Box
+      folder: Sphagnum
+      interval: 1m
+      rules:
+        - uid: eg238kwb42mtcb
+          title: Sensor ausgefallen
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: cg1zfeqz2hqtca
+              model:
+                datasource:
+                    type: prometheus
+                    uid: cg1zfeqz2hqtca
+                editorMode: code
+                expr: min(raum_sensor_ok)
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 5m
+          isPaused: false
+          notification_settings:
+            receiver: Discord
+        - uid: eg238ysxeh728b
+          title: Dienst ausgefallen
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: cg1zfeqz2hqtca
+              model:
+                datasource:
+                    type: prometheus
+                    uid: cg1zfeqz2hqtca
+                editorMode: code
+                expr: min(up)
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 1m
+          keepFiringFor: 5m
+          annotations:
+            summary: Ein Dienst (Messung, Steuerung, Prometheus oder Pi-System) läuft seit 5 Minuten nicht.
+          isPaused: false
+          notification_settings:
+            receiver: Discord
+        - uid: ag339ydn411xcc
+          title: Wasser zu niedrig
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: cg1zfeqz2hqtca
+              model:
+                datasource:
+                    type: prometheus
+                    uid: cg1zfeqz2hqtca
+                editorMode: code
+                expr: box_wasserstand_mm
+                hide: false
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 45
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: OK
+          execErrState: Error
+          for: 30m
+          annotations:
+            summary: 'Wasserstand unter 45 mm: Vorrat und Pumpe prüfen'
+          isPaused: false
+          notification_settings:
+            receiver: Discord
+        - uid: ag33a8ccl3qwwb
+          title: Temperatur zu hoch
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: cg1zfeqz2hqtca
+              model:
+                datasource:
+                    type: prometheus
+                    uid: cg1zfeqz2hqtca
+                editorMode: code
+                expr: raum_temperatur_celsius{sensor="dht22"}
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 28
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: OK
+          execErrState: Error
+          for: 15m
+          annotations:
+            summary: 'Temperatur über 28 °C: Standort der Box prüfen'
+          isPaused: false
+          notification_settings:
+            receiver: Discord
+        - uid: fg33ac8uozthcf
+          title: Temperatur zu niedrig
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: cg1zfeqz2hqtca
+              model:
+                datasource:
+                    type: prometheus
+                    uid: cg1zfeqz2hqtca
+                editorMode: code
+                expr: raum_temperatur_celsius{sensor="dht22"}
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 15
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: OK
+          execErrState: Error
+          for: 15m
+          annotations:
+            summary: 'Temperatur unter 15 °C: Raum zu kalt'
+          isPaused: false
+          notification_settings:
+            receiver: Discord
+        - uid: dg33ap36lxgqoe
+          title: Luftfeuchte zu niedrig
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: cg1zfeqz2hqtca
+              model:
+                datasource:
+                    type: prometheus
+                    uid: cg1zfeqz2hqtca
+                editorMode: code
+                expr: raum_luftfeuchte_prozent
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 50
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: OK
+          execErrState: Error
+          for: 1h
+          annotations:
+            summary: 'Luftfeuchte unter 50 %: Vernebler und Deckel prüfen'
+          isPaused: false
+          notification_settings:
+            receiver: Discord

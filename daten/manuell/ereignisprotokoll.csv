@@ -1,0 +1,44 @@
+datum,uhrzeit,ereignis,quelle,rekonstruiert
+2026-10-01,,"Moos portioniert und gewogen: 48 g abgetropft, 113 g nach 1 Minute Sättigung in dest. Wasser",Abfüllprotokoll vom 01.10.2026,nein
+2026-10-29,17:18,Pumpe mit pumpe_kalibrieren.py kalibriert (Messbecher und Waage),eigene Notiz 29.10. 17:18,ja
+2026-10-29,17:41,Wasserstandssensor und Pumpe in die Box eingebaut und Bewässerung erstmals getestet,eigene Notiz 29.10. 17:41,ja
+2026-10-30,,Moos in die Box eingesetzt; ab hier Sensoren in der endgültigen Box (Uhrzeit unbekannt),eigene Notiz 02.11. 17:00,ja
+2026-10-30,18:27,Lichtsensor BH1750 mit ca. 2 cm Abstand über dem Moos aufgehängt,eigene Notiz 30.10. 18:27,ja
+2026-10-31,15:07,Box fertig aufgebaut; mehrere Kabel ausgetauscht,eigene Notiz 31.10. 15:07,ja
+2026-10-31,16:41,Wasserstandssensor zeigt 45 mm bei sichtbar deutlich höherem Wasserstand; Test im Glas mit 60 mm Wasser,eigene Notiz 31.10. 16:41 und 16:48,ja
+2026-10-31,17:07,Auswertung des Wasserstandssensors angepasst (Iteration),eigene Notiz 31.10. 17:07,ja
+2026-10-31,17:49,Lichtsensor an der Wand der Box befestigt,eigene Notiz 31.10. 17:49,ja
+2026-11-01,22:58,Pi zu Hause per LAN-Kabel am Router betrieben (ohne Internet),eigene Notiz 01.11. 22:58,ja
+2026-11-02,12:31,LAN-Kabel entfernt; Pi im DHBW-WLAN,eigene Notiz 02.11. 12:31,ja
+2026-11-02,12:33,Manuelle Ablesung Wasserstand ca. 55 mm,eigene Notiz 02.11. 12:33,ja
+2026-11-02,13:16,Wasserstandssensor abgetrocknet (Tropfen vom Vernebler),eigene Notiz 02.11. 13:16,ja
+2026-11-02,13:20,Bewässerungsdienst erstmals erfolgreich gestartet (Startfrist erhöht),Pi-Protokoll,nein
+2026-11-02,14:55,Pumpserie mit 8 Stößen (ca. 424 ml); Box überflutet,Pi-Protokoll,nein
+2026-11-02,15:07,Manuelle Sichtprüfung: Wasserstand ca. 65 bis 70 mm,eigene Notiz 02.11. 15:07,ja
+2026-11-02,15:14,Wasser manuell entnommen wegen Überflutung,eigene Notiz 02.11. 15:14,ja
+2026-11-02,15:42,Bewässerung mit Grenzen von 4 Stößen pro Durchlauf und 6 pro Tag neu gestartet,Pi-Protokoll,nein
+2026-11-02,15:45,Öffnungen in der Box abgedichtet,eigene Notiz 02.11. 15:45,ja
+2026-11-03,,pH-Messung mit Teststreifen: ca. 5 bis 6,Notizen der Teammitglieder,ja
+2026-11-03,,Wasserstand manuell kontrolliert: im Zielbereich um 55 mm; kein Wasser nachgefüllt,Notizen der Teammitglieder,ja
+2026-11-05,,Beginn gehäufter Fehlermeldungen des Lichtsensors BH1750,Pi-Protokoll,nein
+2026-11-05,09:44,Pumpserie mit 4 Stößen ohne Änderung des Messwerts (40 mm),Pi-Protokoll,nein
+2026-11-05,09:48,Bewässerung gesperrt: Ziel nicht erreicht,Pi-Protokoll,nein
+2026-11-06,,pH-Messung mit Teststreifen: ca. 5 bis 6,Notizen der Teammitglieder,ja
+2026-11-06,,Wasserstand manuell kontrolliert: im Zielbereich um 55 mm; kein Wasser nachgefüllt,Notizen der Teammitglieder,ja
+2026-11-09,,Wasserstand manuell gemessen: 48 mm,Messung der Teammitglieder,ja
+2026-11-11,,pH-Messung mit Teststreifen: ca. 5 bis 6,Notizen der Teammitglieder,ja
+2026-11-11,,Wasserstand manuell gemessen: 50 mm,Messung der Teammitglieder,ja
+2026-11-11,10:36,Sichtprüfung: ausreichend Wasser im Vorrat; Wasserstands- und Lichtsensor liefern fehlerhafte Werte,eigene Notiz 11.11. 10:36,ja
+2026-11-11,10:41,Bewässerung neu gestartet; 4 Stöße ohne Änderung; um 10:45 erneut gesperrt,Pi-Protokoll,nein
+2026-11-11,11:16,Fotos des Lichtsensors (IMG_4367 und IMG_4368); Verdacht auf Korrosion,eigene Notiz 11.11. 11:16,ja
+2026-11-11,13:26,Pumpserie mit 4 Stößen ohne Änderung des Messwerts (10 mm); um 13:31 gesperrt,Pi-Protokoll,nein
+2026-11-16,,Wasserstand manuell gemessen: 52 mm,Messung der Teammitglieder,ja
+2026-11-18,,Wasserstand manuell gemessen: 55 mm,Messung der Teammitglieder,ja
+2026-11-19,,Lichtsensor liefert nur noch 0 lx (Totalausfall),Messdaten,nein
+2026-11-19,,pH-Messung mit Teststreifen: ca. 5 bis 6,Notizen der Teammitglieder,ja
+2026-11-19,,Wasserstand manuell kontrolliert: im Zielbereich um 55 mm; kein Wasser nachgefüllt,Notizen der Teammitglieder,ja
+2026-11-23,,Wasserstand manuell gemessen: 57 mm,Messung der Teammitglieder,ja
+2026-11-25,,Wasserstand manuell kontrolliert: im Zielbereich um 55 mm; kein Wasser nachgefüllt,Notizen der Teammitglieder,ja
+2026-11-25,,Moos nach dem Abbau gewogen: 118 g nach 1 Minute Abtropfen,Messung der Teammitglieder,nein
+2026-11-25,09:49,pH-Messung mit Teststreifen: 5 bis 6; Moos riecht faulig,eigene Notiz 25.11. 09:49,ja
+2026-11-25,10:48,Pi heruntergefahren und Box abgebaut,Messdaten und eigene Notiz 25.11.,ja

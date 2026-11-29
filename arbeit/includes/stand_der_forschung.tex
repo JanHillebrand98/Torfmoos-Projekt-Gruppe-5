@@ -1,0 +1,178 @@
+\chapter{Diskussion des aktuellen Stands der Forschung und Praxis}\label{chapter:stand}
+
+Dieses Kapitel ordnet die Forschungsfrage in den Forschungsstand ein.
+Nach der Methodik der Recherche folgen Studien zu Wasserstand und Luftfeuchte als Wachstumsfaktoren, aus denen sich die Zielbereiche ergeben.
+Danach geht es um Systeme, mit denen Wachstumsbedingungen geregelt oder überwacht werden.
+Eine Konzeptmatrix führt beide Stränge zusammen und begründet die Forschungslücke.
+
+\section{Methodik der Literaturrecherche}\label{sec:recherche}
+
+Die Recherche folgt Webster und Watson, nach denen ein Literaturreview konzeptzentriert aufgebaut ist und die Konzepte den Rahmen der Analyse vorgeben.\footcite[Vgl.][S.~xvi]{websterAnalyzingPrepareFuture2002}
+Als Werkzeug dient eine Konzeptmatrix, die schon während der Lektüre entsteht.\footcite[Vgl.][S.~xvii]{websterAnalyzingPrepareFuture2002}
+Sie verschiebt das Schreiben von der Zusammenfassung einzelner Autoren hin zur Synthese über die Konzepte.\footcite[Vgl.][S.~130]{watsonAnalysingPrepareFuture2020}
+Damit die Auswahl nachvollziehbar bleibt, sind Datenbank, Suchbegriffe, Filter und Trefferzahlen dokumentiert.\footcite[Vgl.][S.~208]{vombrockeStandingShouldersGiants2015}
+
+Die Konzepte leiten sich aus der Forschungsfrage ab.
+Es sind die Wachstumsfaktoren Wasserstand und Luftfeuchte, die Art der Regelung, die kontinuierliche Messung, die Kosten und der Bezug zu \textit{Sphagnum centrale}.
+Gesucht wurde am 26.11.2026 in OpenAlex.
+Die frei zugängliche Datenbank deckt Ökologie, Agrarwissenschaft und Technik gemeinsam ab, was für das fachübergreifende Thema wichtig ist.
+Durchsucht wurden Titel und Zusammenfassungen von Zeitschriftenartikeln der Jahre 2000 bis 2026.
+Fünf Suchblöcke decken Wasserstand und Wachstum, Luftfeuchte, kontrollierte Kultivierung, kostengünstige Mess- und Steuerungssysteme sowie die Verbindung von \textit{Sphagnum} mit Mikrocontrollern ab.
+Anhang~\ref{anh:suchprotokoll} enthält alle Suchanfragen und Trefferzahlen.
+
+Die Auswahl erfolgte zunächst anhand von Titel und Zusammenfassung, die verbleibenden Arbeiten wurden im Volltext geprüft.
+Aufgenommen wurden begutachtete empirische Studien zum Wachstum von \textit{Sphagnum} in Abhängigkeit von Wasserstand oder Feuchte sowie Arbeiten zu Systemen, die Wachstumsbedingungen regeln oder überwachen.
+Nicht aufgenommen wurden etwa paläoökologische Studien, Fernerkundung und Arbeiten ohne Bezug zur Regelung oder Messung.
+Bei den beiden technischen Suchen mit mehreren Tausend beziehungsweise mehreren Hundert Treffern wurden die 200 relevantesten Treffer geprüft, da die Suche weit über das Thema hinausreicht.
+Ergänzend wurden die Literaturverzeichnisse der aufgenommenen Studien rückwärts durchsucht.\footcite[Vgl.][S.~xvi]{websterAnalyzingPrepareFuture2002}
+Diese Rückwärtssuche gilt neben der Stichwortsuche als gängige Technik, um zentrale Arbeiten zu finden.\footcite[Vgl.][S.~214]{vombrockeStandingShouldersGiants2015}
+
+Aus der Datenbanksuche stammen zehn Studien, aus der Rückwärtssuche sechs weitere.
+Die Kombination von \textit{Sphagnum} mit Raspberry Pi, Arduino oder Mikrocontroller ergab keinen einzigen Treffer.
+Da nur eine Datenbank genutzt wurde, kann die Recherche nicht vollständig sein, sie deckt aber die zentralen Arbeiten zur Forschungsfrage ab.
+
+\section{Wasserstand und Luftfeuchte als zentrale Wachstumsfaktoren von Sphagnum}\label{sec:faktoren}
+
+\paragraph{Lage des Wasserstands}
+Torfmoos wächst nach mehreren Studien am stärksten, wenn der Wasserstand knapp unter den Köpfchen liegt.\footcites[Vgl.][S.~394]{gaudigSphagnumGrowthSaturation2020}[S.~1]{liuWaterTabletemperatureSynergy2026}
+Bei Gaudig et al.\ erreichten alle vier Arten die höchste Produktivität, wenn das Wasser konstant 2\,cm unter dem Köpfchen stand und mit dem Moos mitwuchs.\footcite[Vgl.][S.~394]{gaudigSphagnumGrowthSaturation2020}
+Liu et al.\ fanden für \textit{Sphagnum palustre} das Optimum bei 5\,cm unter der Oberfläche und 25\,°C.\footcite[Vgl.][S.~1]{liuWaterTabletemperatureSynergy2026}
+Stand das Wasser dagegen 5\,cm über der Oberfläche und war es zugleich heiß, kam die Photosynthese vollständig zum Erliegen.\footcite[Vgl.][S.~1]{liuWaterTabletemperatureSynergy2026}
+Eine Regelung muss also nicht nur Austrocknen, sondern auch Überfluten verhindern.
+Li et al.\ nennen einen breiteren Bereich und sehen jeden Wasserstand oberhalb von 10\,cm unter der Oberfläche als optimal an.\footcite[Vgl.][S.~14]{liEffectsWaterTable2026}
+Auf Anbauflächen liegt der Wasserstand etwa 9\,cm unter der Torfoberfläche.\footcite[Vgl.][S.~716]{kaarmelahtiNutrientDynamics122023}
+Die Werte lassen sich nur eingeschränkt vergleichen, weil sie sich teils auf das Köpfchen und teils auf die Torfoberfläche beziehen.
+Für die eigenen Zielwerte muss deshalb klar sein, worauf sich der gemessene Wasserstand bezieht.
+
+\paragraph{Schwankungen des Wasserstands}
+Nicht nur die Lage, auch die Stabilität des Wasserstands beeinflusst das Wachstum.
+Schon Schwankungen zwischen 2 und 9\,cm senkten bei Gaudig et al.\ die Produktivität deutlich.\footcite[Vgl.][S.~394]{gaudigSphagnumGrowthSaturation2020}
+Quadra et al.\ verglichen im Feld einen stabilen Wasserstand zwischen 3,3 und 14\,cm mit einem schwankenden zwischen 3 und 31\,cm unter der Torfoberfläche.\footcite[Vgl.][2\psq]{quadraEffectWaterTable2025}
+Bei Schwankungen war die Moosdecke nach einem Jahr mit 1,8\,cm um 52\,\% niedriger als bei stabilem Wasserstand mit 3,8\,cm.\footcite[Vgl.][S.~5]{quadraEffectWaterTable2025}
+Auch Kohlenstoff sammelte sich bei stabilem Wasserstand mit 1,3\,t je Hektar und Jahr stärker an als bei schwankendem mit 0,9\,t.\footcite[Vgl.][S.~8]{quadraEffectWaterTable2025}
+Li et al.\ schränken diesen Befund ein, denn moderate Schwankungen blieben bei hohem Ausgangswasserstand ohne deutliche Wirkung und schadeten erst bei niedrigem.\footcite[Vgl.][S.~14]{liEffectsWaterTable2026}
+Wie empfindlich eine Art reagiert, hängt außerdem davon ab, wie viel Wasser sie bei hohem Wasserstand speichern kann.\footcite[Vgl.][S.~219]{bengtssonMechanismsSpeciesspecificWater2020}
+
+\paragraph{Feuchte der Köpfchen und Luftfeuchte}
+Für die Kohlenstoffaufnahme zählt vor allem die oberste Schicht, denn fast die gesamte Lichtabsorption und CO\textsubscript{2}-Aufnahme findet im ersten Zentimeter statt.\footcite[Vgl.][S.~680]{robroekInteractiveEffectsWater2009b}
+Niederschlag kann einen niedrigen Wasserstand ausgleichen und förderte bei Robroek et al.\ die Kohlenstoffaufnahme aller Arten.\footcite[Vgl.][S.~680]{robroekInteractiveEffectsWater2009b}
+Im Feld hängt das Wachstum zudem von Niederschlag und Temperatur ab, während der Wasserstand teils nur indirekt über die Dichte der Moosdecke wirkt.\footcite[Vgl.][S.~417]{bengtssonEnvironmentalDriversSphagnum2021}
+Laborstudien halten die Moosoberfläche deshalb gezielt feucht, allerdings meist von Hand.
+Sun et al.\ sprühten täglich 30\,ml Regenwasser auf, um die Feuchte an der Oberfläche bei etwa 80\,\% zu halten.\footcite[Vgl.][S.~4]{sunBalancingSolarIrradiance2025}
+Liu et al.\ besprühten das Moos ebenfalls täglich mit 30\,ml Wasser.\footcite[Vgl.][S.~4]{liuWaterTabletemperatureSynergy2026}
+Gaudig et al.\ beregneten zweimal am Tag, um Tau und Regen nachzuahmen.\footcite[Vgl.][S.~395]{gaudigSphagnumGrowthSaturation2020}
+Li et al.\ hielten die Luftfeuchte im Gewächshaus bei etwa 60\,\%, um Trockenstress zu vermeiden.\footcite[Vgl.][S.~4]{liEffectsWaterTable2026}
+Robroek et al.\ geben für ihr Gewächshaus lediglich einen Mittelwert von 45\,\% an.\footcite[Vgl.][S.~682]{robroekInteractiveEffectsWater2009b}
+Die Luftfeuchte erscheint in der Literatur damit selten als eigener Zielwert, sondern als Mittel gegen das Austrocknen der Köpfchen.
+
+\paragraph{Bezug zu Sphagnum centrale}
+Die Labor- und Gewächshausstudien von Li et al., Liu et al.\ und Sun et al.\ untersuchen alle \textit{Sphagnum palustre}.\footcites[Vgl.][S.~1]{liEffectsWaterTable2026}[S.~1]{liuWaterTabletemperatureSynergy2026}[S.~1]{sunBalancingSolarIrradiance2025}
+\textit{Sphagnum centrale} wurde steril im Labor kultiviert und wuchs dort durchschnittlich.\footcite[Vgl.][S.~871]{heckAxenicVitroCultivation2021}
+Im Feld zählt die Art zu den mittelschnell wachsenden Torfmoosen.\footcite[Vgl.][S.~720]{kaarmelahtiNutrientDynamics122023}
+Zugleich gehört sie zu einer Gruppe, die während der Etablierung weniger Kohlenstoff speichert und als anfälliger für veränderte Bedingungen gilt.\footcite[Vgl.][S.~1]{quadraEffectWaterTable2025}
+Ein stabiler Wasserhaushalt ist für diese Art also besonders wichtig, auch wenn die Zielwerte überwiegend aus Studien zu anderen Arten stammen.
+
+\paragraph{Abgeleitete Zielbereiche}
+Für den Wasserstand ergibt sich ein wachstumsfördernder Bereich von etwa 2 bis 5\,cm unter den Köpfchen.\footcites[Vgl.][S.~394]{gaudigSphagnumGrowthSaturation2020}[S.~1]{liuWaterTabletemperatureSynergy2026}
+Ein Absinken auf 10\,cm und mehr ist ebenso zu vermeiden wie ein Überfluten der Köpfchen.\footcites[Vgl.][S.~14]{liEffectsWaterTable2026}[S.~1]{liuWaterTabletemperatureSynergy2026}
+Schwankungen sollten gering bleiben, da schon wenige Zentimeter die Produktivität senken.\footcite[Vgl.][S.~394]{gaudigSphagnumGrowthSaturation2020}
+Für die Luftfeuchte lässt sich ein Richtwert von etwa 80\,\% ableiten.\footcite[Vgl.][S.~4]{sunBalancingSolarIrradiance2025}
+Dieser Wert stützt sich auf eine einzelne Studie und bezieht sich auf die Feuchte an der Moosoberfläche, während ein Sensor im Behälter die Luftfeuchte der Umgebung misst.
+Wie beim Wasserstand muss die Übertragung auf den eigenen Aufbau daher begründet werden.
+Mit diesen Bereichen ist die erste Teilfrage beantwortet, Kapitel~\ref{chapter:forschungsdesign} überführt sie in messbare Anforderungen.
+
+\section{Systeme zur kontrollierten Kultivierung und Überwachung}\label{sec:systeme}
+
+\paragraph{Regelung im Feld}
+Bei Pouliot et al.\ wurde der Wasserstand über eine hölzerne Abflussvorrichtung von Hand eingestellt.\footcite[Vgl.][S.~138]{pouliotSphagnumFarmingLongterm2015a}
+Gemessen wurde er dagegen schon automatisch mit stündlich aufzeichnenden Datenloggern.\footcite[Vgl.][S.~138]{pouliotSphagnumFarmingLongterm2015a}
+Die Autoren führen Unterschiede in der Produktivität auf schwankende Wasserstände zurück und halten eine automatische Regelung für notwendig.\footcite[Vgl.][S.~135, 145]{pouliotSphagnumFarmingLongterm2015a}
+Auf anderen Versuchsflächen schalten Pumpen bereits über zwei Sensoren bei festgelegten Grenzwerten.\footcite[Vgl.][S.~7]{instituteofbotanyandlandscapeecologygreifswalduniversitypartnerinthegreifswaldmirecentregermanySphagnumFarmingSpecies2017}
+Eine zentrale elektronische Steuerung kann dabei teuer werden, weshalb einfache Regelungen je Bewässerungseinheit als zuverlässiger und günstiger gelten.\footcite[Vgl.][S.~7]{instituteofbotanyandlandscapeecologygreifswalduniversitypartnerinthegreifswaldmirecentregermanySphagnumFarmingSpecies2017}
+Käärmelahti et al.\ nutzen ebenfalls eine automatische Bewässerung und erfassen den Wasserstand stündlich.\footcite[Vgl.][716\psq]{kaarmelahtiNutrientDynamics122023}
+Gemeinsam ist diesen Systemen, dass sie für große Flächen gebaut sind und nur den Wasserstand regeln.
+
+\paragraph{Mesokosmen}
+Am nächsten am eigenen Vorhaben liegt der Mesokosmos-Aufbau von Mulot et al.\footcite[Vgl.][S.~1]{Mulotetal2015pdf}
+Ein mechanisches Ventil aus einem Toilettenspülkasten hält dort den Mindestwasserstand.\footcite[Vgl.][S.~2]{Mulotetal2015pdf}
+Ein Arduino senkt den Wasserstand über Pumpen ab, und Füllstandssensoren speichern ihre Werte auf einer Secure-Digital-Karte (SD-Karte).\footcite[Vgl.][S.~5]{Mulotetal2015pdf}
+Der Aufbau kostete unter 10.000~US-Dollar (USD), während ein kommerzielles Angebot allein für die Messung des Wasserstands bei etwa 38.300\,USD lag.\footcite[Vgl.][S.~5]{Mulotetal2015pdf}
+Mit der Zahl der Sensoren stieg allerdings auch das Risiko von Ausfällen und Datenlücken.\footcite[Vgl.][6\psq]{Mulotetal2015pdf}
+Eine automatische Übertragung der Daten in Echtzeit nennen die Autoren als Anforderung an künftige Aufbauten.\footcite[Vgl.][S.~10]{Mulotetal2015pdf}
+Im Unterschied zum eigenen Vorhaben steht der Aufbau im Freien und regelt nur den Wasserstand, nicht die Luftfeuchte.\footcite[Vgl.][S.~2]{Mulotetal2015pdf}
+
+\paragraph{Labor und Klimakammer}
+Im Labor geben Klimakammern oder klimatisierte Räume Temperatur und Licht vor, und Datenlogger zeichnen die Bedingungen teils laufend auf.\footcites[Vgl.][S.~4]{liuWaterTabletemperatureSynergy2026}[S.~4]{sunBalancingSolarIrradiance2025}
+Das Moos wird aber auch hier von Hand gewässert und besprüht.\footcites[Vgl.][S.~4]{liuWaterTabletemperatureSynergy2026}[S.~4]{sunBalancingSolarIrradiance2025}
+Ein anderes Ziel verfolgt die sterile Kultur in Bioreaktoren, die große Mengen Ausgangsmaterial liefern soll und unter anderem für \textit{Sphagnum centrale} etabliert ist.\footcite[Vgl.][861\psq]{heckAxenicVitroCultivation2021}
+
+\paragraph{Kostengünstige Mess- und Überwachungssysteme}
+Grindstaff et al.\ bauten auf Basis des Raspberry Pi ein System, das in Wachstumskammern Temperatur, Luftfeuchte und Licht misst, Fotos aufnimmt und bei Abweichungen Alarm schlägt.\footcite[Vgl.][S.~1]{grindstaffAffordableRemoteMonitoring2019}
+Den verwendeten DHT22-Sensor prüften sie gegen das Thermostat und ein Hygrometer der Kammer.\footcite[Vgl.][S.~2]{grindstaffAffordableRemoteMonitoring2019}
+Kommerzielle Systeme kosten nach ihren Angaben zwischen 10.000 und über 1.000.000\,USD.\footcite[Vgl.][S.~2]{grindstaffAffordableRemoteMonitoring2019}
+Die selbst gebauten Datenlogger von Mickley et al.\ kosten unter 20\,USD und messen Temperatur, Luftfeuchte, Licht und Bodenfeuchte ähnlich genau wie kommerzielle Geräte.\footcite[Vgl.][S.~578]{mickleyMeasuringMicroenvironmentsGlobal2019}
+Tovar et al.\ nutzen den Raspberry Pi für die günstige Bildaufnahme von Pflanzen.\footcite[Vgl.][S.~1]{tovarRaspberryPiPowered2018}
+Diese Systeme zeigen, dass günstige Hardware Wachstumsbedingungen zuverlässig erfassen kann, sie greifen aber nicht regelnd ein.
+
+\section{Synthese anhand einer Konzeptmatrix und Ableitung der Forschungslücke}\label{sec:matrix}
+
+Tabelle~\ref{tab:konzeptmatrix} ordnet die 16 Studien den Konzepten der Forschungsfrage zu.
+
+\begin{table}[htbp]
+\centering
+\caption{Konzeptmatrix der analysierten Studien}
+\label{tab:konzeptmatrix}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\setlength{\aboverulesep}{0.25ex}\setlength{\belowrulesep}{0.35ex}
+\begin{tabular}{@{}p{4.3cm}cccccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Faktor} & \multicolumn{3}{c}{Regelung und Überwachung} & \multicolumn{2}{c}{Rahmen}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Quelle & Maßstab & WS & LF & Regelung & Messung & Alarm & Low-Cost & \textit{S.\,c.}\\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Wasserstand und Luftfeuchte als Wachstumsfaktoren}}\\
+\textcite{gaudigSphagnumGrowthSaturation2020} & G & $\bullet$ & $\circ$ & M & -- & -- & -- & -- \\
+\textcite{liEffectsWaterTable2026} & G & $\bullet$ & $\circ$ & M & -- & -- & -- & -- \\
+\textcite{liuWaterTabletemperatureSynergy2026} & L & $\bullet$ & $\circ$ & M & $\bullet$ & -- & -- & -- \\
+\textcite{sunBalancingSolarIrradiance2025} & L & $\bullet$ & $\bullet$ & M & -- & -- & -- & -- \\
+\textcite{robroekInteractiveEffectsWater2009b} & G & $\bullet$ & $\circ$ & M & -- & -- & -- & -- \\
+\textcite{bengtssonMechanismsSpeciesspecificWater2020} & L & $\bullet$ & -- & -- & -- & -- & -- & -- \\
+\textcite{quadraEffectWaterTable2025} & F & $\bullet$ & -- & P & -- & -- & -- & $\bullet$ \\
+\textcite{kaarmelahtiNutrientDynamics122023} & F & $\bullet$ & -- & A & $\bullet$ & -- & -- & $\bullet$ \\
+\textcite{bengtssonEnvironmentalDriversSphagnum2021} & F & $\circ$ & -- & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Systeme zur kontrollierten Kultivierung und Überwachung}}\\
+\textcite{pouliotSphagnumFarmingLongterm2015a} & F & $\bullet$ & -- & M & $\bullet$ & -- & -- & -- \\
+\textcite{instituteofbotanyandlandscapeecologygreifswalduniversitypartnerinthegreifswaldmirecentregermanySphagnumFarmingSpecies2017} & F & $\bullet$ & -- & A & $\circ$ & -- & -- & -- \\
+\textcite{Mulotetal2015pdf} & M & $\bullet$ & -- & A & $\bullet$ & -- & $\circ$ & -- \\
+\textcite{heckAxenicVitroCultivation2021} & L & -- & -- & -- & -- & -- & -- & $\bullet$ \\
+\textcite{grindstaffAffordableRemoteMonitoring2019} & L & -- & $\circ$ & -- & $\bullet$ & $\bullet$ & $\bullet$ & -- \\
+\textcite{mickleyMeasuringMicroenvironmentsGlobal2019} & F & -- & $\circ$ & -- & $\bullet$ & -- & $\bullet$ & -- \\
+\textcite{tovarRaspberryPiPowered2018} & L & -- & -- & -- & $\bullet$ & -- & $\bullet$ & -- \\
+\midrule
+Diese Arbeit & L & $\bullet$ & $\bullet$ & A & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\textwidth}{\raggedright\scriptsize
+WS = Wasserstand, LF = Luftfeuchte, \textit{S.\,c.} = \textit{Sphagnum centrale} untersucht.
+$\bullet$ = berücksichtigt, $\circ$ = teilweise, etwa gemessen, aber nicht geregelt.
+Regelung: M = manuell, A = automatisch, P = passiv.
+Maßstab: L = Labor oder Klimakammer, G = Gewächshaus, M = Mesokosmos im Freien, F = Feld.}
+\end{table}
+
+Spaltenweise gelesen ergibt die Matrix ein klares Bild.
+Wasserstand und Luftfeuchte behandelt nur eine Studie gemeinsam als Zielgrößen, und auch sie stellt beide von Hand ein.\footcite[Vgl.][S.~4]{sunBalancingSolarIrradiance2025}
+In Labor und Gewächshaus wird durchweg manuell gewässert, ob durch Nachfüllen, Besprühen oder wöchentliches Anpassen.\footcites[Vgl.][S.~4]{liEffectsWaterTable2026}[S.~395]{gaudigSphagnumGrowthSaturation2020}
+Automatische Regelungen gibt es nur im Feld und in einem Mesokosmos im Freien, und beide regeln allein den Wasserstand.\footcites[Vgl.][S.~7]{instituteofbotanyandlandscapeecologygreifswalduniversitypartnerinthegreifswaldmirecentregermanySphagnumFarmingSpecies2017}[S.~2]{Mulotetal2015pdf}
+Laufend gemessen wird vor allem im Feld, ein Alarm bei Abweichungen findet sich nur in einem der kostengünstigen Systeme.\footcite[Vgl.][S.~1]{grindstaffAffordableRemoteMonitoring2019}
+Diese günstigen Systeme erfassen Wachstumsbedingungen zwar zuverlässig, regeln sie aber nicht und wurden nicht für Torfmoos entwickelt.
+\textit{Sphagnum centrale} wird nur im Feld oder in steriler Laborkultur untersucht, nicht in einem geregelten Laboraufbau.
+
+Die Forschungslücke ergibt sich damit aus den Grenzen der vorliegenden Arbeiten.
+Pouliot et al.\ fordern eine automatische Regelung des Wasserstands, beziehen sich dabei aber auf den Feldanbau.\footcite[Vgl.][S.~145]{pouliotSphagnumFarmingLongterm2015a}
+Der automatisierte Mesokosmos von Mulot et al.\ nennt selbst eine Echtzeitübertragung der Daten als offene Anforderung.\footcite[Vgl.][S.~10]{Mulotetal2015pdf}
+Keine der analysierten Studien verbindet die automatische Regelung von Wasserstand und Luftfeuchte im Labormaßstab mit laufender Überwachung bei geringen Kosten.
+An dieser Lücke setzt die Forschungsfrage an, die Kapitel~\ref{chapter:forschungsdesign} konkretisiert.

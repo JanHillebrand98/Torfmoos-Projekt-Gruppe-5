@@ -1,0 +1,7 @@
+Sensor,Minuten im Zeitraum,Werte vorhanden,Fehlwerte (außerhalb Bereich),eingefroren (>= 6 h gleich),0 lx bei eingeschalteter LED,Testbetrieb des Sensors,nach Sensorausfall ungültig,gültig,Datenverfügbarkeit (%)
+Temperatur (DHT22),38088,36741,4,0,,,,36737,96.5
+Luftfeuchte (DHT22),38088,36782,49,0,,,,36733,96.4
+Luftdruck (BMP280),38088,36782,38,0,,,,36744,96.5
+CO2 (MH-Z19B),38088,36782,39,992,,,,35751,93.9
+Licht (BH1750),38088,36789,0,8937,6620,,,21232,55.7
+Wasserstand (Grove),38088,36782,0,0,,3827,28924,4031,10.6

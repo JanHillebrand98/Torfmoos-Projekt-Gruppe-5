@@ -1,0 +1,85 @@
+%%% LaTeX-Vorlage Version 2.1 %%%
+
+% TODO: individuelle Einstellungen (Name, Titel etc.)
+% -> bitte in Konfigurationsdatei anpassen
+\input{includes/config.tex}
+
+% Grundlegende Dokumenteneigenschaften gemäß DHBW-Vorgaben
+\documentclass[a4paper,fontsize=11pt,oneside,parskip=half,headings=normal,listof=nochaptergap]{scrreprt} 
+% \usepackage{showframe} % nur für Kontrolle der Ränder 
+
+%%% Präambel einbinden (mit Festlegungen gemäß DHBW-Vorgaben) %%%
+\input{template/_dhbw_praeambel.tex}
+\usepackage{float} % erlaubt [H], damit Abbildungen bei ihrer Quellen-Fußnote bleiben
+\usepackage{array}     % Spaltenformat >{\raggedright} in der KI-Erklärung
+\usepackage{longtable} % seitenübergreifende Tabelle in der KI-Erklärung
+% Literaturverzeichnis ohne DOI, URL, Abrufdatum, ISSN, Sprache und Herausgeber bei Zeitschriftenartikeln
+\AtEveryBibitem{%
+  \clearfield{doi}\clearfield{url}\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}%
+  \clearfield{issn}\clearfield{isbn}\clearlist{language}\clearfield{note}\clearfield{eprint}%
+  \ifentrytype{article}{\clearname{editor}}{}}
+\DeclareUnicodeCharacter{2082}{\textsubscript{2}}
+
+%%% Name der eigenen Literatur-Datenbank (ggf. anpassen) %%%
+\bibliography{includes/Fallstudie.bib}
+
+\begin{document}
+%%% Deckblatt gemäß DHBW-Vorgaben einbinden (keine Anpassung nötig) %%% 
+\input{template/_dhbw_deckblatt.tex}
+
+%%% Umstellung der Seiten-Nummerierung auf i, ii, iii ... %%%
+\pagenumbering{Roman} 
+
+%%% Abstract einbinden (optionale Kurzfassung Ihrer Arbeit) %%%
+%\input{includes/abstract.tex}
+\cleardoublepage
+
+%%% Inhalts-, Abbildungs-, Tabellenverzeichnisse %%%
+% werden einzeilig gesetzt, um Platz zu sparen 
+\begin{spacing}{1}
+\tableofcontents % Inhaltsverzeichnis ausgeben
+\clearpage
+\input{includes/abkuerzungen.tex} % Abkürzungsverzeichnis einbinden
+
+\clearpage
+\thispagestyle{kapitelkopfzeile}
+\listoffigures
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename} % Abb.verz. ins Inh.verz. aufnehmen
+
+\clearpage
+\listoftables
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename} % Tab.verz. ins Inh.verz. aufnehmen
+\end{spacing}
+
+%%% Umstellung der Seiten-Nummerierung auf 1, 2, 3 ... %%%
+\cleardoublepage
+\pagenumbering{arabic}
+
+%%% Ihr eigentlicher Inhalt %%%
+% Empfehlung: strukturieren Sie Ihren Text in einzelnen Dateien 
+% und binden Sie diese hier mit \input{includes/dateiname.tex} ein
+\input{includes/einleitung.tex}
+\input{includes/stand_der_forschung.tex}
+\input{includes/zielsetzung_forschungsdesign.tex}
+\input{includes/design_implementierung.tex}
+\input{includes/evaluation.tex}
+\input{includes/reflexion_ausblick.tex}
+
+\input{includes/anhang.tex}
+%%% Ende des eigentlichen Inhalts %%%
+
+
+%%% Quellenverzeichnisse (keine Anpassung nötig) %%%
+\clearpage
+\literaturverzeichnis
+%%% Ende Quellenverzeichnisse %%%
+
+
+%%% Erklärung (keine Anpassungen nötig) %%%
+% steht ganz am Ende des Dokuments
+\cleardoublepage
+\input{includes/erklaerung_ki.tex}
+\input{template/_dhbw_erklaerung.tex}
+\end{document}

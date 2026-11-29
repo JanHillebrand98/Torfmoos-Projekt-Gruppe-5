@@ -1,0 +1,30 @@
+# LaTeX-Hilfsdateien
+*.aux
+*.app
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# macOS
+.DS_Store
+
+# macOS
+.DS_Store
+# Python
+__pycache__/
+venv/
+.venv/
+.ipynb_checkpoints/
+
+#Konfiguration mit Passwörtern
+raspberry-pi/config/config.yaml
+.env

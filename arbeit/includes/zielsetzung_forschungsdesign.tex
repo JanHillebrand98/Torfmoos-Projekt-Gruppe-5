@@ -1,0 +1,95 @@
+\chapter{Konkretisierung der Zielsetzung und Darlegung des Forschungsdesigns}\label{chapter:forschungsdesign}
+
+Ziel dieses Kapitels ist es, die in Kapitel~\ref{chapter:stand} abgeleitete Forschungslücke in eine prüfbare Untersuchung zu überführen.
+Zunächst werden Forschungsfrage, Teilfragen und Abgrenzung festgelegt.
+Anschließend wird das Forschungsdesign nach Design Science Research beschrieben.
+Abschließend werden aus den Zielbereichen der Literatur Anforderungen an den Prototyp und Kriterien für dessen Evaluation abgeleitet.
+
+\section{Forschungsfrage, Teilfragen und Abgrenzung}\label{sec:forschungsfrage}
+
+Die Analyse des Forschungsstands zeigt, dass Wasserstand und Luftfeuchte in Labor- und Gewächshausstudien bislang von Hand eingestellt werden, während automatische Regelungen nur im Feld oder im Mesokosmos und dort nur für den Wasserstand vorliegen.
+Daraus ergibt sich die in Kapitel~\ref{chapter:einleitung} formulierte Forschungsfrage.
+Dieser Abschnitt konkretisiert ihre drei Teilfragen und legt fest, woran sie gemessen werden.
+
+Die erste Teilfrage nach den wachstumsfördernden Zielbereichen ist in Abschnitt~\ref{sec:faktoren} beantwortet, Abschnitt~\ref{sec:anforderungen} überführt diese Bereiche in Zielwerte für den Prototyp.
+Die zweite Teilfrage betrifft die Designentscheidungen der Regelung, vor allem Sicherheitsgrenzen, Sperre und Schaltschwellen.
+Ihre Wirkung auf die Stabilität beider Größen wird am Anteil der Messwerte im Zielbereich und an der Zahl manueller Eingriffe gemessen.
+Die dritte Teilfrage bestimmt die Grenzen kostengünstiger Sensorik bei dauerhaft hoher Luftfeuchte über die Datenverfügbarkeit je Sensor und die Alarmierung bei Ausfällen.\footnote{Absatz formuliert mit Claude Opus 5.5 (Anthropic) am 29.11.2026.}
+
+Die Arbeit beschränkt sich auf einen einzelnen Prototyp im Labormaßstab, der vom 30.10. bis zum 25.11.2026 mit lebendem Moos betrieben wurde.
+Geregelt werden ausschließlich Wasserstand und Luftfeuchte.
+Licht und Temperatur werden über eine Zeitschaltung und einen Lüfter lediglich einfach gesteuert, Luftdruck und CO\textsubscript{2}-Konzentration nur gemessen.
+Das Wachstum des Mooses wird nur über das Frischgewicht zu Beginn und am Ende erfasst, sodass die Arbeit vor allem die Einhaltung der Zielbereiche bewertet und nicht deren Wirkung auf die Produktivität.
+Ein Sensor für den pH-Wert ist nicht Teil des Prototyps.
+
+\section{Forschungsdesign nach Design Science Research}\label{sec:dsr}
+
+Da das Ziel der Arbeit in der Gestaltung eines Artefakts liegt, folgt sie dem Paradigma der Design Science Research.
+Das Vorgehen orientiert sich an der Design Science Research Methodology nach Peffers et al., die sechs Aktivitäten umfasst.\footcite[Vgl.][S.~46]{peffersDesignScienceResearch2007}
+Den Ausgangspunkt bildet ein konkretes Problem, weshalb die Arbeit dem problemzentrierten Einstieg mit der ersten Aktivität folgt.\footcite[Vgl.][S.~56]{peffersDesignScienceResearch2007}
+Tabelle~\ref{tab:dsrm} ordnet die Aktivitäten den Kapiteln der Arbeit zu.
+
+\begin{table}[htbp]
+\centering
+\caption{Zuordnung der Aktivitäten nach Peffers et al.\ zu den Kapiteln}
+\label{tab:dsrm}
+\small
+\begin{tabular}{@{}p{5.2cm}p{2.2cm}p{6.6cm}@{}}
+\toprule
+Aktivität & Kapitel & Inhalt\\
+\midrule
+Problemidentifikation und Motivation & 1 und 2 & Problem und Forschungslücke aus der Literatur\\
+Definition der Lösungsziele & 3 & Forschungsfrage, Anforderungen, Evaluationskriterien\\
+Design und Entwicklung & 4 & Regelkonzept, Architektur, Implementierung\\
+Demonstration & 4 und 5 & Betrieb mit lebendem Moos vom 30.10. bis 25.11.2026\\
+Evaluation & 5 & Auswertung der Messdaten je Teilfrage\\
+Kommunikation & 6 & Designprinzipien, Limitationen, vorliegende Arbeit\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Die Anforderungen stammen aus dem Anwendungskontext der Torfmooskultivierung, die theoretische Grundlage bildet die Literatur aus Kapitel~\ref{chapter:stand}.\footcite[Vgl.][87\psq]{hevnerThreeCycleView}
+Die Iterationen in Abschnitt~\ref{sec:implementierung} entsprechen dem Designzyklus nach Hevner, in dem Entwicklung und Bewertung des Artefakts so lange wechseln, bis es den Anforderungen genügt.\footcite[Vgl.][S.~88]{hevnerThreeCycleView}
+Der Beitrag der Arbeit lässt sich als Verbesserung einordnen, da für ein bekanntes Problem eine neue Lösung entwickelt wird.\footcite[Vgl.][S.~346]{gregorPositioningPresentingDesign2013}
+
+Die Evaluation folgt dem Framework for Evaluation in Design Science (FEDS) mit der Strategie Technical Risk \& Efficacy, da das wesentliche Risiko des Designs in Sensorik, Regelung und dem Betrieb bei hoher Luftfeuchte liegt und damit technischer Natur ist.\footcite[Vgl.][S.~82]{venableFEDSFrameworkEvaluation2016}
+Die Probleme, die während des Aufbaus zu Änderungen führten, werden als formative Evaluationen in Kapitel~\ref{chapter:design} dargestellt, die Auswertung der Messdaten in Kapitel~\ref{chapter:evaluation} bildet die summative Evaluation.\footcite[Vgl.][S.~78]{venableFEDSFrameworkEvaluation2016}
+
+\section{Anforderungen und Evaluationskriterien}\label{sec:anforderungen}
+
+Die Anforderungen leiten sich aus den Zielbereichen in Abschnitt~\ref{sec:faktoren} und aus den Grenzen der analysierten Systeme in Abschnitt~\ref{sec:systeme} ab.
+Für den Wasserstand ergibt die Literatur einen wachstumsfördernden Bereich von etwa 2 bis 5\,cm unter den Köpfchen.\footcites[Vgl.][S.~394]{gaudigSphagnumGrowthSaturation2020}[S.~1]{liuWaterTabletemperatureSynergy2026}
+Ein Überfluten der Köpfchen ist ebenso zu vermeiden, da hoher Wasserstand in Verbindung mit Wärme die Photosynthese vollständig zum Erliegen bringen kann.\footcite[Vgl.][S.~1]{liuWaterTabletemperatureSynergy2026}
+Der Sensor misst den Wasserstand im Behälter in Schritten von 5\,mm.
+Im Aufbau liegt das Moos auf einem Netz im Behälter.
+Bei einem Messwert von 55\,mm befanden sich die Köpfchen etwa 2 bis 2,5\,cm über der Wasseroberfläche, bei 50\,mm entsprechend etwa 2,5 bis 3\,cm.
+Dieser Abstand wurde beim Aufbau, mehrfach während des Betriebs und beim Abbau von Hand kontrolliert.
+Da das Netz die Köpfchen trug, sanken sie nicht ab, und der Abstand blieb über den Betrieb weitgehend gleich.
+Der Messbereich von 50 bis 55\,mm liegt damit innerhalb des Bereichs aus der Literatur und bildet den Zielbereich der Regelung.
+Für die Luftfeuchte wird ein Zielbereich von 80 bis 85\,\% festgelegt, der sich am Richtwert von etwa 80\,\% orientiert.\footcite[Vgl.][S.~4]{sunBalancingSolarIrradiance2025}
+
+Tabelle~\ref{tab:anforderungen} fasst die Anforderungen und die zugehörigen Evaluationskriterien zusammen.
+
+\begin{table}[htbp]
+\centering
+\caption{Anforderungen an den Prototyp und Evaluationskriterien}
+\label{tab:anforderungen}
+\small
+\begin{tabular}{@{}p{0.8cm}p{5.4cm}p{5.6cm}p{1.6cm}@{}}
+\toprule
+Nr. & Anforderung & Evaluationskriterium & Teilfrage\\
+\midrule
+A1 & Wasserstand automatisch im Zielbereich von 50 bis 55\,mm halten & Anteil gültiger Messwerte im Zielbereich, Zahl der manuellen Eingriffe & 2\\
+A2 & Überfluten der Köpfchen verhindern & Anteil der Messwerte über dem Zielbereich, Zahl der Pumpstöße je Durchlauf & 2\\
+A3 & Luftfeuchte automatisch im Zielbereich von 80 bis 85\,\% halten & Anteil gültiger Messwerte im Zielbereich je Tag & 2\\
+A4 & Bedingungen kontinuierlich erfassen & Datenverfügbarkeit je Sensor in Prozent der Minuten & 3\\
+A5 & Bei Abweichungen und Ausfällen alarmieren & Alarmregeln für Grenzwerte und Ausfälle vorhanden & 3\\
+A6 & Geringe Kosten & Materialkosten laut Stückliste im Vergleich zu den Systemen aus Abschnitt~\ref{sec:systeme} & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A1 und A3 greifen den Kern der Forschungsfrage auf, da Labor- und Gewächshausstudien beide Größen bislang von Hand einstellen.\footcites[Vgl.][S.~4]{liEffectsWaterTable2026}[S.~4]{sunBalancingSolarIrradiance2025}
+A4 und A5 berücksichtigen, dass mit der Zahl der Sensoren auch das Risiko von Ausfällen und Datenlücken steigt.\footcite[Vgl.][6\psq]{Mulotetal2015pdf}
+Kostengünstige Systeme zeigen, dass laufende Messung und Alarmierung auch mit einfacher Hardware möglich sind.\footcite[Vgl.][S.~1]{grindstaffAffordableRemoteMonitoring2019}
+A6 schließt an den Befund an, dass kommerzielle Systeme deutlich teurer sind als selbst gebaute Lösungen.\footcites[Vgl.][S.~5]{Mulotetal2015pdf}[S.~2]{grindstaffAffordableRemoteMonitoring2019}

@@ -1,0 +1,324 @@
+\startAnhang
+
+\listofanhang
+\clearpage
+
+% Jeder Anhang beginnt mit \anhang{Bezeichnung},
+% eine weitere Unterteilung ist mit \anhangteil{Bezeichnung} möglich
+
+\anhang{Suchprotokoll der Literaturrecherche}\label{anh:suchprotokoll}
+
+Datenbank: OpenAlex (\url{https://openalex.org}), Abfrage über die Programmierschnittstelle.
+Suchfeld: Titel und Zusammenfassung. Datum der Suche: 26.11.2026.
+Filter: Zeitschriftenartikel, Erscheinungsjahr 2000 bis 2026.
+
+\begin{footnotesize}
+\begin{tabular}{@{}p{0.7cm}p{6.2cm}p{1.1cm}p{1.1cm}p{4.3cm}@{}}
+\toprule
+Nr. & Suchanfrage & ohne Filter & mit Filter & aufgenommen\tabularnewline
+\midrule
+S1 & \raggedright\texttt{sphagnum AND (\textquotedbl{}water table\textquotedbl{} OR \textquotedbl{}water level\textquotedbl{}) AND (growth OR productivity)} & 304 & 178 & \raggedright Gaudig 2020, Li 2026, Liu 2026, Quadra 2025, Pouliot 2015, Bengtsson 2021\tabularnewline
+S2 & \raggedright\texttt{sphagnum AND (\textquotedbl{}relative humidity\textquotedbl{} OR \textquotedbl{}air humidity\textquotedbl{} OR \textquotedbl{}atmospheric humidity\textquotedbl{})} & 71 & 49 & keine\tabularnewline
+S3 & \raggedright\texttt{sphagnum AND (cultivation OR farming OR paludiculture OR mesocosm OR \textquotedbl{}growth chamber\textquotedbl{} OR greenhouse) AND (automated OR automatic OR controlled)} & 301 & 179 & \raggedright keine zusätzlichen\tabularnewline
+S3b & \raggedright\texttt{sphagnum AND mesocosm AND (\textquotedbl{}water table\textquotedbl{} OR hydrology OR hydrological)} & -- & 33 & Mulot 2015\tabularnewline
+S4 & \raggedright\texttt{(\textquotedbl{}Raspberry Pi\textquotedbl{} OR Arduino OR \textquotedbl{}low-cost sensor\textquotedbl{} OR microcontroller) AND (plant OR \textquotedbl{}growth chamber\textquotedbl{} OR greenhouse) AND (monitoring OR control)} & 7.431 & 4.123 & \raggedright Grindstaff 2019, Tovar 2018 (geprüft: 200 relevanteste Treffer)\tabularnewline
+S5a & \raggedright\texttt{sphagnum AND (\textquotedbl{}Raspberry Pi\textquotedbl{} OR Arduino OR microcontroller)} & 0 & 0 & keine\tabularnewline
+S5b & \raggedright\texttt{sphagnum AND (\textquotedbl{}low-cost\textquotedbl{} OR IoT)} & 71 & 54 & keine\tabularnewline
+S6 & \raggedright\texttt{(\textquotedbl{}low-cost\textquotedbl{} OR DIY) AND (\textquotedbl{}data logger\textquotedbl{} OR datalogger OR microcontroller) AND (temperature OR humidity) AND (field OR ecology)} & -- & 313 & \raggedright Mickley 2019 (geprüft: 200 relevanteste Treffer)\tabularnewline
+\midrule
+R & \raggedright Rückwärtssuche in den Literaturverzeichnissen & & & \raggedright Robroek 2009 (aus Gaudig 2020), Sun 2025 (aus Liu 2026), Bengtsson 2020 (aus Sun 2025), Käärmelahti 2023, Heck 2021 und Gaudig 2018 (aus Quadra 2025)\tabularnewline
+\bottomrule
+\end{tabular}
+\end{footnotesize}
+
+\anhang{Skizzen der ersten Prototyp-Entwürfe}\label{anh:skizzen}
+
+Die Abbildungen~\ref{fig:skizze1} bis~\ref{fig:skizze3} zeigen die drei handgezeichneten Entwürfe, die das Team vor dem Bau des Prototyps angefertigt hat.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{graphics/prototyp_skizze_1.pdf}
+\caption[Prototyp-Entwurf 1: isolierte Kühlbox mit Zerstäuber und Bewässerung von Hand]{Prototyp-Entwurf 1: isolierte Kühlbox mit Zerstäuber und Bewässerung von Hand\footnotemark}
+\label{fig:skizze1}
+\end{figure}
+\footnotetext{Eigene Skizze.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{graphics/prototyp_skizze_2.pdf}
+\caption[Prototyp-Entwurf 2: Eurobox mit Tropfbewässerung]{Prototyp-Entwurf 2: Eurobox mit Tropfbewässerung\footnotemark}
+\label{fig:skizze2}
+\end{figure}
+\footnotetext{Eigene Skizze.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{graphics/prototyp_skizze_3.pdf}
+\caption[Prototyp-Entwurf 3: durchsichtige Box ohne Beleuchtung]{Prototyp-Entwurf 3: durchsichtige Box ohne Beleuchtung\footnotemark}
+\label{fig:skizze3}
+\end{figure}
+\footnotetext{Eigene Skizze.}
+
+\anhang{Schaltplan und Stückliste}\label{anh:schaltplan}
+
+Abbildung~\ref{fig:schaltplan} zeigt die Verkabelung der Sphagnum-Box mit Stand vom 01.11.2026.
+Die Stückliste mit Bezugsquellen und Preisen sowie die Pinbelegung liegen im Projekt-Repository unter \texttt{hardware/}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[angle=90,height=0.85\textheight,width=\textwidth,keepaspectratio]{graphics/schaltplan.pdf}
+\caption[Schaltplan der Sphagnum-Box]{Schaltplan der Sphagnum-Box\footnotemark}
+\label{fig:schaltplan}
+\end{figure}
+\footnotetext{Eigene Darstellung.}
+
+\anhang{Quellcode}\label{anh:quellcode}
+
+Der vollständige Quellcode ist im Projekt-Repository unter \url{https://github.com/JanHillebrand98/Torfmoos-Projekt-Gruppe-5} abgelegt.\footnote{Bei der Fehlersuche und Optimierung der Skripte und der Konfiguration des Raspberry Pi wurde Claude Opus 5.5 eingesetzt.}
+Tabelle~\ref{tab:repo} gibt einen Überblick über die wichtigsten Dateien.
+
+\begin{table}[htbp]
+\centering
+\caption{Aufbau des Projekt-Repositorys}
+\label{tab:repo}
+\footnotesize
+\begin{tabular}{@{}p{6.2cm}p{8cm}@{}}
+\toprule
+Pfad & Inhalt\\
+\midrule
+\texttt{raspberry-pi/sensoren/} & Auslesen der Sensoren, Steuerung, Bewässerung und Kalibrierung der Pumpe\\
+\texttt{raspberry-pi/config/} & Dienste, Prometheus, zeitgesteuerte Aufträge, Docker-Konfiguration\\
+\texttt{raspberry-pi/grafana/} & Dashboard, Alarmregeln und Datenquelle\\
+\texttt{daten/roh/} & Messdaten im Minutentakt, Systemprotokoll des Raspberry Pi, Kamerafotos\\
+\texttt{daten/manuell/} & Ereignisprotokoll mit manuellen Beobachtungen\\
+\texttt{auswertung/} & Skript zur Bereinigung und Auswertung der Messdaten\\
+\texttt{sync\_vom\_pi.sh} & Abgleich von Skripten, Einstellungen, Fotos und Messdaten vom Raspberry Pi in das Repository\\
+\texttt{daten/verarbeitet/} & bereinigte Messdaten, Tabellen und Abbildungen der Auswertung\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\anhang{Konfiguration von Grafana}\label{anh:grafana}
+
+Dashboard und Alarmregeln wurden aus der laufenden Grafana-Instanz exportiert und liegen im Repository unter \texttt{raspberry-pi/grafana/}.
+Die Benachrichtigung erfolgte über einen Discord-Kanal, dessen Zugangsdaten aus Sicherheitsgründen nicht veröffentlicht werden.
+Tabelle~\ref{tab:alarme} fasst die Alarmregeln zusammen.
+
+\begin{table}[htbp]
+\centering
+\caption{Alarmregeln in Grafana}
+\label{tab:alarme}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Alarm & Bedingung & Dauer\\
+\midrule
+Sensor ausgefallen & ein Sensor meldet einen Fehler & 5\,min\\
+Dienst ausgefallen & ein Dienst ist nicht erreichbar & 1\,min\\
+Wasser zu niedrig & Wasserstand unter 45\,mm & 30\,min\\
+Temperatur zu hoch & Temperatur über 28\,°C & 15\,min\\
+Temperatur zu niedrig & Temperatur unter 15\,°C & 15\,min\\
+Luftfeuchte zu niedrig & Luftfeuchte unter 50\,\% & 1\,h\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\anhang{Datenauszug und Auswertung}\label{anh:datenauszug}
+
+Die Rohdaten im Minutentakt, das Systemprotokoll des Raspberry Pi und die bereinigten Daten liegen im Projekt-Repository unter \texttt{daten/}.
+Das Auswertungsskript unter \texttt{auswertung/auswertung.py} erzeugt alle Tabellen und Abbildungen aus Kapitel~\ref{chapter:evaluation}.
+Tabelle~\ref{tab:manuell_sensor} stellt die manuellen Kontrollen des Wasserstands den Werten des Sensors gegenüber.
+
+\begin{center}
+\captionof{table}{Manuelle Kontrollen des Wasserstands im Vergleich zum Sensor}
+\label{tab:manuell_sensor}
+\small
+\begin{tabular}{@{}p{2.0cm}p{2.6cm}rp{2.8cm}p{3.0cm}@{}}
+\toprule
+Zeitpunkt & manuell & Sensor & Differenz & Sensorwert gültig\\
+\midrule
+02.11.\ 12:33 & ca.\ 55\,mm & 35\,mm & $-20$\,mm & nein (Testbetrieb)\\
+02.11.\ 15:07 & ca.\ 65 bis 70\,mm & 55\,mm & $-10$ bis $-15$\,mm & ja\\
+03.11. & um 55\,mm & 55\,mm & 0\,mm & ja\\
+06.11. & um 55\,mm & 40\,mm & $-15$\,mm & nein (Sensorausfall)\\
+09.11. & 48\,mm & 40\,mm & $-8$\,mm & nein (Sensorausfall)\\
+11.11. & 50\,mm & 40\,mm & $-10$\,mm & nein (Sensorausfall)\\
+16.11. & 52\,mm & 60\,mm & $+8$\,mm & nein (Sensorausfall)\\
+18.11. & 55\,mm & 75\,mm & $+20$\,mm & nein (Sensorausfall)\\
+19.11. & um 55\,mm & 20\,mm & $-35$\,mm & nein (Sensorausfall)\\
+23.11. & 57\,mm & 20\,mm & $-37$\,mm & nein (Sensorausfall)\\
+25.11. & um 55\,mm & 35\,mm & $-20$\,mm & nein (Sensorausfall)\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.9\textwidth}{\footnotesize Sensor: Median der Stunde bzw.\ des Tages, wenn keine Uhrzeit notiert wurde. Differenz: Sensor minus manueller Wert.}
+\end{center}
+
+
+Tabelle~\ref{tab:klima_tag} zeigt Luftfeuchte und Temperatur je Tag des Betriebs.
+
+\begin{center}
+
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Luftfeuchte und Temperatur je Tag (gültige Messwerte)}
+\label{tab:klima_tag}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Tag & Luftfeuchte Median & 80--85\,\% erreicht & Temperatur Median & 15--25\,°C erreicht\\
+\midrule
+30.10. & 42,5\,\% & 0,0\,\% & 19,3\,°C & 100,0\,\%\\
+31.10. & 54,9\,\% & 0,0\,\% & 23,4\,°C & 99,4\,\%\\
+01.11. & 71,8\,\% & 0,0\,\% & 23,5\,°C & 99,9\,\%\\
+02.11. & 73,1\,\% & 0,0\,\% & 23,0\,°C & 98,7\,\%\\
+03.11. & 71,7\,\% & 0,0\,\% & 20,0\,°C & 100,0\,\%\\
+04.11. & 83,1\,\% & 54,7\,\% & 19,1\,°C & 100,0\,\%\\
+05.11. & 82,5\,\% & 61,7\,\% & 19,5\,°C & 100,0\,\%\\
+06.11. & 82,8\,\% & 61,3\,\% & 18,6\,°C & 100,0\,\%\\
+07.11. & 82,9\,\% & 67,2\,\% & 18,7\,°C & 100,0\,\%\\
+08.11. & 82,7\,\% & 74,2\,\% & 18,3\,°C & 100,0\,\%\\
+09.11. & 82,5\,\% & 71,5\,\% & 19,4\,°C & 100,0\,\%\\
+10.11. & 83,3\,\% & 74,4\,\% & 19,6\,°C & 100,0\,\%\\
+11.11. & 81,3\,\% & 43,8\,\% & 21,1\,°C & 100,0\,\%\\
+12.11. & 83,4\,\% & 34,2\,\% & 21,0\,°C & 100,0\,\%\\
+13.11. & 80,2\,\% & 24,3\,\% & 20,3\,°C & 99,4\,\%\\
+14.11. & 79,0\,\% & 31,1\,\% & 19,5\,°C & 99,6\,\%\\
+15.11. & 79,2\,\% & 35,3\,\% & 18,7\,°C & 100,0\,\%\\
+16.11. & 79,9\,\% & 42,3\,\% & 20,2\,°C & 100,0\,\%\\
+17.11. & 78,7\,\% & 42,8\,\% & 20,6\,°C & 100,0\,\%\\
+18.11. & 77,9\,\% & 47,8\,\% & 20,5\,°C & 99,9\,\%\\
+19.11. & 80,3\,\% & 52,5\,\% & 20,5\,°C & 100,0\,\%\\
+20.11. & 81,7\,\% & 61,3\,\% & 19,9\,°C & 100,0\,\%\\
+21.11. & 80,4\,\% & 55,3\,\% & 19,5\,°C & 100,0\,\%\\
+22.11. & 80,3\,\% & 57,8\,\% & 18,5\,°C & 100,0\,\%\\
+23.11. & 78,0\,\% & 27,4\,\% & 19,1\,°C & 100,0\,\%\\
+24.11. & 77,1\,\% & 3,7\,\% & 19,2\,°C & 99,9\,\%\\
+25.11. & 78,7\,\% & 5,1\,\% & 16,7\,°C & 100,0\,\%\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+Abbildung~\ref{fig:abfuellprotokoll} zeigt das Abfüllprotokoll, mit dem das Moos zu Beginn gewogen wurde.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{../daten/manuell/abfuellprotokoll_2026-10-01.jpg}
+\caption[Abfüllprotokoll vom 01.10.2026]{Abfüllprotokoll vom 01.10.2026\footnotemark}\label{fig:abfuellprotokoll}
+\end{figure}
+\footnotetext{Eigenes Foto.}
+
+\anhang{Fotodokumentation des Mooses}\label{anh:fotos}
+
+Abbildung~\ref{fig:fotoreihe} zeigt das Moos in der Box an sechs Tagen des Betriebs in der Draufsicht.
+Die Fotos wurden mit dem Smartphone aufgenommen.
+Sie liegen im Projekt-Repository im Ordner \texttt{daten/roh/fotos/handy/}.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\begin{minipage}[t]{0.31\textwidth}\centering
+\includegraphics[width=\textwidth]{../daten/roh/fotos/handy/2026-11-09_handy.jpg}\\[0.2em]
+{\small 09.11.2026}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering
+\includegraphics[width=\textwidth]{../daten/roh/fotos/handy/2026-11-11_handy.jpg}\\[0.2em]
+{\small 11.11.2026}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering
+\includegraphics[width=\textwidth]{../daten/roh/fotos/handy/2026-11-16_handy.jpg}\\[0.2em]
+{\small 16.11.2026}
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.31\textwidth}\centering
+\includegraphics[width=\textwidth]{../daten/roh/fotos/handy/2026-11-18_handy.jpg}\\[0.2em]
+{\small 18.11.2026}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering
+\includegraphics[width=\textwidth]{../daten/roh/fotos/handy/2026-11-23_handy.jpg}\\[0.2em]
+{\small 23.11.2026}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering
+\includegraphics[width=\textwidth]{../daten/roh/fotos/handy/2026-11-25_handy.jpg}\\[0.2em]
+{\small 25.11.2026}
+\end{minipage}
+\end{minipage}
+\par\nopagebreak
+\captionof{figure}[Draufsicht auf \textit{Sphagnum centrale} im Behälter an sechs Tagen des Betriebs]{Draufsicht auf \textit{Sphagnum centrale} im Behälter an sechs Tagen des Betriebs\footnotemark}
+\label{fig:fotoreihe}
+\footnotetext{Eigene Fotos.}
+\end{center}
+
+\anhang{Ereignisprotokoll des Betriebs}\label{anh:ereignisprotokoll}
+
+Das Ereignisprotokoll führt Ereignisse aus dem Systemprotokoll des Raspberry Pi, aus den Messdaten und aus Notizen des Teams zusammen.
+Die Spalte R kennzeichnet Einträge, die nachträglich aus Notizen in das Protokoll übertragen wurden.
+
+\begin{center}
+\captionof{table}{Ereignisprotokoll des Betriebs, Teil 1 (01.10.\ bis 02.11.)}\label{tab:ereignisprotokoll}
+{\scriptsize
+\begin{tabular}{@{}p{1.0cm}p{0.8cm}p{8.2cm}p{3.6cm}p{0.4cm}@{}}
+\toprule
+Datum & Zeit & Ereignis & Quelle & R\\
+\midrule
+01.10. &  & Moos portioniert und gewogen: 48 g abgetropft, 113 g nach 1 Minute Sättigung in dest. Wasser & Abfüllprotokoll vom 01.10.2026 & nein\\
+29.10. & 17:18 & Pumpe mit pumpe\_kalibrieren.py kalibriert (Messbecher und Waage) & eigene Notiz 29.10. 17:18 & ja\\
+29.10. & 17:41 & Wasserstandssensor und Pumpe in die Box eingebaut und Bewässerung erstmals getestet & eigene Notiz 29.10. 17:41 & ja\\
+30.10. &  & Moos in die Box eingesetzt; ab hier Sensoren in der endgültigen Box (Uhrzeit unbekannt) & eigene Notiz 02.11. 17:00 & ja\\
+30.10. & 18:27 & Lichtsensor BH1750 mit ca. 2 cm Abstand über dem Moos aufgehängt & eigene Notiz 30.10. 18:27 & ja\\
+31.10. & 15:07 & Box fertig aufgebaut; mehrere Kabel ausgetauscht & eigene Notiz 31.10. 15:07 & ja\\
+31.10. & 16:41 & Wasserstandssensor zeigt 45 mm bei sichtbar deutlich höherem Wasserstand; Test im Glas mit 60 mm Wasser & eigene Notiz 31.10. 16:41 und 16:48 & ja\\
+31.10. & 17:07 & Auswertung des Wasserstandssensors angepasst (Iteration) & eigene Notiz 31.10. 17:07 & ja\\
+31.10. & 17:49 & Lichtsensor an der Wand der Box befestigt & eigene Notiz 31.10. 17:49 & ja\\
+01.11. & 22:58 & Pi zu Hause per LAN-Kabel am Router betrieben (ohne Internet) & eigene Notiz 01.11. 22:58 & ja\\
+02.11. & 12:31 & LAN-Kabel entfernt; Pi im DHBW-WLAN & eigene Notiz 02.11. 12:31 & ja\\
+02.11. & 12:33 & Manuelle Ablesung Wasserstand ca. 55 mm & eigene Notiz 02.11. 12:33 & ja\\
+02.11. & 13:16 & Wasserstandssensor abgetrocknet (Tropfen vom Vernebler) & eigene Notiz 02.11. 13:16 & ja\\
+02.11. & 13:20 & Bewässerungsdienst erstmals erfolgreich gestartet (Startfrist erhöht) & Pi-Protokoll & nein\\
+02.11. & 14:55 & Pumpserie mit 8 Stößen (ca. 424 ml); Box überflutet & Pi-Protokoll & nein\\
+02.11. & 15:07 & Manuelle Sichtprüfung: Wasserstand ca. 65 bis 70 mm & eigene Notiz 02.11. 15:07 & ja\\
+02.11. & 15:14 & Wasser manuell entnommen wegen Überflutung & eigene Notiz 02.11. 15:14 & ja\\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\begin{center}
+\captionof{table}{Ereignisprotokoll des Betriebs, Teil 2 (02.11.\ bis 25.11.)}
+{\scriptsize
+\begin{tabular}{@{}p{1.0cm}p{0.8cm}p{8.2cm}p{3.6cm}p{0.4cm}@{}}
+\toprule
+Datum & Zeit & Ereignis & Quelle & R\\
+\midrule
+02.11. & 15:42 & Bewässerung mit Grenzen von 4 Stößen pro Durchlauf und 6 pro Tag neu gestartet & Pi-Protokoll & nein\\
+02.11. & 15:45 & Öffnungen in der Box abgedichtet & eigene Notiz 02.11. 15:45 & ja\\
+03.11. &  & pH-Messung mit Teststreifen: ca. 5 bis 6 & Notizen der Teammitglieder & ja\\
+03.11. &  & Wasserstand manuell kontrolliert: im Zielbereich um 55 mm; kein Wasser nachgefüllt & Notizen der Teammitglieder & ja\\
+05.11. &  & Beginn gehäufter Fehlermeldungen des Lichtsensors BH1750 & Pi-Protokoll & nein\\
+05.11. & 09:44 & Pumpserie mit 4 Stößen ohne Änderung des Messwerts (40 mm) & Pi-Protokoll & nein\\
+05.11. & 09:48 & Bewässerung gesperrt: Ziel nicht erreicht & Pi-Protokoll & nein\\
+06.11. &  & pH-Messung mit Teststreifen: ca. 5 bis 6 & Notizen der Teammitglieder & ja\\
+06.11. &  & Wasserstand manuell kontrolliert: im Zielbereich um 55 mm; kein Wasser nachgefüllt & Notizen der Teammitglieder & ja\\
+09.11. &  & Wasserstand manuell gemessen: 48 mm & Messung der Teammitglieder & ja\\
+11.11. &  & Wasserstand manuell gemessen: 50 mm & Messung der Teammitglieder & ja\\
+11.11. &  & pH-Messung mit Teststreifen: ca. 5 bis 6 & Notizen der Teammitglieder & ja\\
+11.11. & 10:36 & Sichtprüfung: ausreichend Wasser im Vorrat; Wasserstands- und Lichtsensor liefern fehlerhafte Werte & eigene Notiz 11.11. 10:36 & ja\\
+11.11. & 10:41 & Bewässerung neu gestartet; 4 Stöße ohne Änderung; um 10:45 erneut gesperrt & Pi-Protokoll & nein\\
+11.11. & 11:16 & Fotos des Lichtsensors (IMG\_4367 und IMG\_4368); Verdacht auf Korrosion & eigene Notiz 11.11. 11:16 & ja\\
+11.11. & 13:26 & Pumpserie mit 4 Stößen ohne Änderung des Messwerts (10 mm); um 13:31 gesperrt & Pi-Protokoll & nein\\
+16.11. &  & Wasserstand manuell gemessen: 52 mm & Messung der Teammitglieder & ja\\
+18.11. &  & Wasserstand manuell gemessen: 55 mm & Messung der Teammitglieder & ja\\
+19.11. &  & Lichtsensor liefert nur noch 0 lx (Totalausfall) & Messdaten & nein\\
+19.11. &  & pH-Messung mit Teststreifen: ca. 5 bis 6 & Notizen der Teammitglieder & ja\\
+19.11. &  & Wasserstand manuell kontrolliert: im Zielbereich um 55 mm; kein Wasser nachgefüllt & Notizen der Teammitglieder & ja\\
+23.11. &  & Wasserstand manuell gemessen: 57 mm & Messung der Teammitglieder & ja\\
+25.11. &  & Wasserstand manuell kontrolliert: im Zielbereich um 55 mm; kein Wasser nachgefüllt & Notizen der Teammitglieder & ja\\
+25.11. &  & Moos nach dem Abbau gewogen: 118 g nach 1 Minute Abtropfen & Messung der Teammitglieder & nein\\
+25.11. & 09:49 & pH-Messung mit Teststreifen: 5 bis 6; Moos riecht faulig & eigene Notiz 25.11. 09:49 & ja\\
+25.11. & 10:48 & Pi heruntergefahren und Box abgebaut & Messdaten und eigene Notiz 25.11. & ja\\
+\bottomrule
+\end{tabular}
+}
+\end{center}

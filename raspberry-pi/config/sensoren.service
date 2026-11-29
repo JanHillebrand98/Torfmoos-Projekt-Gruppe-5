@@ -1,0 +1,14 @@
+[Unit]
+Description=Sensor-Exporter fuer Prometheus
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=admin
+WorkingDirectory=/home/admin/sensoren
+ExecStart=/home/admin/sensoren/venv/bin/python /home/admin/sensoren/sensor_exporter.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

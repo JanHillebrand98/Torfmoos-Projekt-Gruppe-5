@@ -1,0 +1,17 @@
+[Unit]
+Description=Steuerung Vernebler und Licht (Sphagnum-Box)
+After=sensoren.service
+Wants=sensoren.service
+
+[Service]
+User=admin
+WorkingDirectory=/home/admin/sensoren
+ExecStart=/home/admin/sensoren/venv/bin/python /home/admin/sensoren/steuerung.py
+Restart=always
+RestartSec=10
+ExecStopPost=/usr/bin/pinctrl set 17 op dl
+ExecStopPost=/usr/bin/pinctrl set 18 op dl
+ExecStopPost=/usr/bin/pinctrl set 23 op dl
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=Bewaesserung Sphagnum-Box
+After=sensoren.service
+
+[Service]
+User=admin
+WorkingDirectory=/home/admin/sensoren
+TimeoutStartSec=200
+ExecStartPre=/bin/sleep 120
+ExecStart=/home/admin/sensoren/venv/bin/python /home/admin/sensoren/bewaesserung.py
+ExecStopPost=/usr/bin/pinctrl set 24 op dl
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

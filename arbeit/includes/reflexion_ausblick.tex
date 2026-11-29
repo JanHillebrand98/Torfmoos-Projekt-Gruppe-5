@@ -1,0 +1,111 @@
+\chapter{Kritische Reflexion und Ausblick}\label{chapter:reflexion}
+
+\section{Zusammenfassung}\label{sec:zusammenfassung}
+
+Ziel der Arbeit ist es, ein kostengünstiges Regelsystem zu gestalten, das Wasserstand und Luftfeuchte bei der Laborkultivierung von \textit{Sphagnum centrale} ohne manuelle Eingriffe in wachstumsfördernden Bereichen hält.
+Ausgangspunkt ist die Beobachtung, dass automatische Regelungen bisher nur im Feld und im Mesokosmos eingesetzt werden, während Laborstudien Wasserstand und Feuchte von Hand einstellen.
+Nach der Design Science Research Methodology wurde ein Prototyp auf Basis eines Raspberry Pi entwickelt, in mehreren Iterationen verbessert und rund vier Wochen mit lebendem Moos betrieben.
+
+Die Evaluation zeigt ein gemischtes Bild.
+Der Wasserstand lag nach Einführung der Sicherheitsgrenzen zu 99,2\,\% im Zielbereich, allerdings ohne dass die Pumpe eingreifen musste.
+Die Luftfeuchte stieg nach dem Abdichten des Gehäuses auf einen Median von 81,2\,\% und lag zu 90,5\,\% zwischen 75 und 90\,\%.
+Das wassergesättigte Frischgewicht des Mooses nahm von 113 auf 118\,g zu, was auf leichtes Wachstum hindeutet.
+Mit Materialkosten von etwa 250\,€ ist der Prototyp deutlich günstiger als der Mesokosmos von Mulot et al.\ und kommerzielle Überwachungssysteme.
+Begrenzt wurde er durch die Sensorik, denn Wasserstands- und Lichtsensor fielen bei dauerhaft hoher Luftfeuchte innerhalb weniger Tage aus.
+Die Sperre der Bewässerung verhinderte dabei, dass die Pumpe auf Grundlage falscher Messwerte weiter Wasser zuführte.
+
+\section{Ableitung von Designprinzipien}\label{sec:designprinzipien}
+
+Design Science Research leistet seinen Beitrag nicht nur durch das Artefakt selbst, sondern auch durch das Wissen, das sich aus seiner Gestaltung und Evaluation auf andere Vorhaben übertragen lässt.\footcite[Vgl.][S.~341]{gregorPositioningPresentingDesign2013}
+Solches Wissen lässt sich als Designprinzipien formulieren, also als allgemeine Empfehlungen, wie ein System dieser Art gestaltet werden sollte.
+Aus den Befunden dieser Arbeit ergeben sich fünf Designprinzipien für kostengünstige Regelsysteme zur Kultivierung von Torfmoos, die Tabelle~\ref{tab:designprinzipien} zusammenfasst.
+
+\begin{table}[htbp]
+\centering
+\caption{Designprinzipien für kostengünstige Regelsysteme zur Kultivierung von Torfmoos}
+\label{tab:designprinzipien}
+\small
+\begin{tabular}{@{}p{0.9cm}p{6.2cm}p{7cm}@{}}
+\toprule
+Nr. & Designprinzip & Begründung aus der Evaluation\\
+\midrule
+DP1 & Die Wirkung jedes Stelleingriffs am Messwert prüfen und ausbleibende Wirkung als Sensorfehler melden & Nach 212\,ml Wasser änderte sich der Messwert nicht, die Ursache lag im Sensor und nicht im Wassermangel\\
+DP2 & Die Menge je Eingriff und je Tag begrenzen und im Zweifel sperren statt weiterzupumpen & Ohne Grenzen führten acht Stöße zur Überflutung, mit Grenzen trat keine Überflutung mehr auf\\
+DP3 & Sensoren mit Kontakt zu Wasser und Nebel vor Feuchte schützen und als Verschleißteile einplanen & Wasserstands- und Lichtsensor fielen bei etwa 80\,\% Luftfeuchte innerhalb weniger Tage aus\\
+DP4 & Die Regelgröße über einen zweiten, unabhängigen Weg kontrollieren & Erst manuelle Kontrollen zeigten, dass der Wasserstand stabil war und der Sensor falsch maß\\
+DP5 & Den Aufbau baulich stabilisieren, bevor die Regelung abgestimmt wird & Erst das Abdichten hob die Luftfeuchte um zehn Prozentpunkte und senkte die Laufzeit des Verneblers um mehr als die Hälfte\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+DP1 und DP2 betreffen das Zusammenspiel von Messung und Regelung.
+Eine Regelung, die einem einzelnen Sensor vertraut, kann bei dessen Ausfall großen Schaden anrichten, etwa indem sie den Behälter überflutet.
+Die Prüfung, ob ein Eingriff die erwartete Wirkung zeigt, und eine feste Obergrenze für Eingriffe machen das System robust gegenüber solchen Fehlern.
+DP3 und DP4 betreffen die Sensorik selbst.
+Gerade die Bedingungen, die Torfmoos benötigt, also hohe Feuchte und ein hoher Wasserstand, belasten kostengünstige Elektronik am stärksten.
+Ein Schutz der Sensoren und eine zweite, unabhängige Messung verringern das Risiko, dass ein Ausfall unbemerkt bleibt oder falsche Eingriffe auslöst.
+DP5 zeigt, dass die Regelung nur so gut sein kann wie der Aufbau, den sie steuert.
+Ein dichtes Gehäuse hielt Feuchte und Wasser so gut, dass die Regelung kaum eingreifen musste.
+
+\section{Limitationen}\label{sec:limitationen}
+
+Die Ergebnisse dieser Arbeit sind vor dem Hintergrund mehrerer Einschränkungen zu bewerten, die das Forschungsdesign, die Datengrundlage und die Übertragbarkeit betreffen.
+
+Die Evaluation beruht auf einem einzelnen Prototyp, der rund vier Wochen mit lebendem Moos betrieben wurde.
+Da weder Wiederholungen noch eine Vergleichsbox ohne Regelung vorliegen, lassen sich die Ergebnisse nur deskriptiv auswerten und nicht statistisch verallgemeinern.
+Sie zeigen, dass das Regelkonzept unter den gegebenen Bedingungen grundsätzlich funktioniert, nicht aber, wie zuverlässig es über längere Zeiträume oder in anderen Aufbauten arbeitet.
+
+Die Regelung des Wasserstands wurde im Betrieb nur wenig gefordert, sodass ihre Wirksamkeit nur eingeschränkt belegt ist (Abschnitt~\ref{sec:ergebnisse}).
+Der einzige Fall, in dem die Pumpe einen gesunkenen Wasserstand ausglich, fällt in die Phase vor Einführung der Sicherheitsgrenzen und endete mit einer Überflutung, die eine manuelle Entnahme von Wasser erforderte.
+
+Die größte Einschränkung liegt in der Sensorik.
+Der Wasserstandssensor misst nur in Schritten von 5\,mm und wich bereits vor seinem Ausfall um 10 bis 20\,mm von manuellen Ablesungen ab.
+Ab dem 05.11.2026 lieferte er keine plausiblen Werte mehr, sodass zusammen mit dem Testbetrieb in den ersten Tagen nur 10,6\,\% der Minuten des Betriebszeitraums gültige Werte enthalten.
+Auch der Lichtsensor fiel zunehmend aus und lieferte nur für 55,7\,\% der Minuten gültige Werte.
+Beide Ausfälle traten auf, nachdem die Luftfeuchte dauerhaft bei etwa 80\,\% lag, und der Lichtsensor zeigte deutliche Spuren von Korrosion.
+Ein ursächlicher Zusammenhang wurde jedoch nicht gezielt untersucht und bleibt daher eine plausible Erklärung, keine belegte Ursache.
+
+Die Zielbereiche stützen sich überwiegend auf Studien an anderen Arten, vor allem \textit{Sphagnum palustre}.\footcites[Vgl.][S.~1]{liEffectsWaterTable2026}[S.~1]{liuWaterTabletemperatureSynergy2026}[S.~1]{sunBalancingSolarIrradiance2025}
+Ihre Übertragung auf \textit{Sphagnum centrale} ist daher nur eingeschränkt abgesichert.
+Hinzu kommt, dass der Sensor den Wasserstand im Behälter misst, während die Literatur den Abstand zum Köpfchen angibt.
+Die Umrechnung beruht auf manuellen Kontrollen beim Aufbau, während des Betriebs und beim Abbau.
+Das Netz verhinderte zwar ein Absinken der Köpfchen, der Abstand wurde jedoch nur gelegentlich von Hand und nicht laufend erfasst.
+Der Richtwert für die Luftfeuchte stammt aus einer einzelnen Studie und bezieht sich auf die Feuchte an der Moosoberfläche, während der Sensor die Luftfeuchte im Behälter misst.\footcite[Vgl.][S.~4]{sunBalancingSolarIrradiance2025}
+
+Ergänzende Daten wurden nur manuell und in geringem Umfang erhoben.
+Der pH-Wert wurde mit Teststreifen und unregelmäßig bestimmt, und auch der Wasserstand wurde nach dem Sensorausfall nur etwa zweimal pro Woche manuell gemessen.
+Ein Teil dieser Beobachtungen wurde nachträglich aus Notizen in das Ereignisprotokoll übertragen.
+Das Wachstum des Mooses wurde nur über das wassergesättigte Frischgewicht zu Beginn und am Ende bestimmt.
+Da dieses stark vom Wassergehalt abhängt und die beiden Wägungen nicht exakt gleich durchgeführt wurden, ist die Zunahme um 5\,g nur ein Hinweis auf Wachstum.
+Die Arbeit kann daher vor allem bewerten, ob die Bedingungen eingehalten wurden, und nur eingeschränkt, wie sie sich auf das Moos auswirkten.
+
+Schließlich beruhen der Energiebedarf und Teile der Kosten auf Schätzungen.
+Die Leistungsaufnahme der Komponenten wurde nicht gemessen, sondern aus typischen Werten und Laufzeiten abgeleitet.
+
+\section{Implikationen und Ausblick}\label{sec:ausblick}
+
+Für die Forschung zeigt die Arbeit, dass sich die Zweipunktregelung aus dem Feldanbau auf den Labormaßstab übertragen lässt (Abschnitt~\ref{sec:beantwortung}).
+Die Studien zu den Wachstumsfaktoren von Torfmoos behandeln Wasserstand und Luftfeuchte bislang als Versuchsbedingungen, die von Hand eingestellt werden.\footcites[Vgl.][S.~4]{liEffectsWaterTable2026}[S.~4]{sunBalancingSolarIrradiance2025}
+Die Arbeit ergänzt diese Perspektive um die technische Frage, wie sich beide Größen dauerhaft und kostengünstig halten lassen.
+Mit den Designprinzipien liefert sie zudem Gestaltungswissen, das über den einzelnen Prototyp hinaus in die Wissensbasis zurückfließt.\footcite[Vgl.][S.~87]{hevnerThreeCycleView}
+
+Für die Praxis bedeutet das Ergebnis, dass sich das tägliche Nachfüllen und Besprühen im Labor mit einem System für etwa 250\,€ weitgehend ersetzen lässt.
+Gleichzeitig zeigt die Arbeit, dass ein solches System nicht ohne Kontrolle betrieben werden sollte.
+Regelmäßige manuelle Kontrollen und eine Alarmierung bei Ausfällen bleiben nötig, solange die Sensorik bei hoher Feuchte nicht zuverlässig arbeitet.
+Ein dichtes Gehäuse ist dabei mindestens so wichtig wie die Regelung selbst.
+
+Aus den Limitationen ergeben sich mehrere Ansatzpunkte für künftige Arbeiten.
+Zunächst sollte der Prototyp über einen längeren Zeitraum und mit mindestens einer Vergleichsbox ohne Regelung betrieben werden.
+Erst dann lässt sich prüfen, ob die Regelung auch bei sinkendem Wasserstand zuverlässig eingreift und ob sie die Bedingungen gegenüber einer ungeregelten Box tatsächlich verbessert.
+
+Die Sensorik sollte nach den Designprinzipien DP3 und DP4 überarbeitet werden.
+Für den Wasserstand bietet sich ein zweiter, unabhängiger Messweg an, der die Werte des Sensors laufend überprüft.
+Die Elektronik sollte außerhalb der Nebelzone angebracht oder gegen Feuchte geschützt werden.
+Ein Sensor für den pH-Wert könnte die unregelmäßigen Messungen mit Teststreifen ersetzen.
+
+Die Regelung selbst lässt sich weiterentwickeln.
+Statt eines festen Zielwerts könnte der Wasserstand mit dem Wachstum des Mooses angehoben werden, wie es die Literatur für maximale Erträge empfiehlt.\footcite[Vgl.][S.~394]{gaudigSphagnumGrowthSaturation2020}
+Um die Wirkung der Bedingungen auf das Moos zu bewerten, sollte das Wachstum zudem nach einheitlichem Verfahren und über die Trockenmasse gemessen werden, wofür in der Literatur etablierte Methoden vorliegen.\footcite[Vgl.][S.~13]{clymoGrowthSphagnumMethods1970a}
+
+Darüber hinaus kann der Prototyp als Grundlage dienen, um Torfmoos kostengünstig unter kontrollierten Bedingungen anzuziehen.
+Da Ausgangsmaterial als wesentlicher Engpass der Torfmooskultivierung gilt,\footcite[Vgl.][S.~862]{heckAxenicVitroCultivation2021} könnten solche Systeme in Einrichtungen wie dem Naturschutzzentrum Schopflocher Alb einen Beitrag zur Anzucht leisten.

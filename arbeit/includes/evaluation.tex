@@ -1,0 +1,209 @@
+\chapter{Evaluation}\label{chapter:evaluation}
+
+\section{Zielsetzung und Evaluationsmethodik}\label{sec:eval_methodik}
+
+Ziel dieses Kapitels ist die summative Evaluation des Prototyps, die dessen Eignung abschließend bewertet.\footcite[Vgl.][S.~78]{venableFEDSFrameworkEvaluation2016}
+Bewertet wird anhand der Anforderungen und Evaluationskriterien aus Tabelle~\ref{tab:anforderungen}.
+Grundlage sind die Daten aus dem Betrieb mit lebendem Moos vom 30.10. bis zum 25.11.2026, sodass das Artefakt in seinem realen Einsatz und nicht in einer künstlichen Testumgebung geprüft wird.
+
+Drei Datenquellen fließen in die Auswertung ein.
+Die Messwerte aller Sensoren liegen im Minutentakt als CSV-Dateien vor.
+Das Systemprotokoll des Raspberry Pi dokumentiert jeden Pumpstoß, jede Sperre der Bewässerung und jede Fehlermeldung der Sensoren.
+Das Ereignisprotokoll in Anhang~\ref{anh:ereignisprotokoll} ergänzt manuelle Beobachtungen und Eingriffe des Teams.
+Die Auswertung erfolgt mit einem Python-Skript, das im Projekt-Repository abgelegt ist und die Ergebnisse reproduzierbar erzeugt.
+
+Ausgewertet wird deskriptiv über Anteile, Mediane, Spannweiten und Häufigkeiten.
+Statistische Hypothesentests werden nicht eingesetzt, da nur ein einzelner Prototyp ohne Wiederholung vorliegt und aufeinanderfolgende Minutenwerte voneinander abhängen.
+Die Bewässerung wird anhand des Systemprotokolls in Phasen gegliedert, in denen sie aktiv oder gesperrt war.
+So lässt sich der Wasserstand in Zeiten mit und ohne wirksame Regelung vergleichen.
+
+\section{Datengrundlage und Datenaufbereitung}\label{sec:datengrundlage}
+
+Der Auswertungszeitraum beginnt am 30.10.2026 um 0:00~Uhr, an dem das Moos in die Box eingesetzt wurde, und endet mit dem Abbau am 25.11.2026 um 10:48~Uhr.
+Er umfasst 38.088 Minuten.
+Die Daten vom 22.10. bis zum 29.10.2026 stammen aus der Aufbau- und Testphase ohne Moos und werden nicht ausgewertet.
+
+Vor der Auswertung werden die Rohdaten nach festen Regeln bereinigt, ohne einzelne Werte zu verändern oder Lücken aufzufüllen.
+Doppelte Zeitstempel, die durch eine Korrektur der Systemzeit entstanden, werden entfernt.
+Werte außerhalb physikalisch plausibler Bereiche, etwa eine Luftfeuchte von 0\,\%, gelten als Fehlwerte.
+Bleibt ein Messwert mindestens sechs Stunden unverändert, gilt er als eingefroren, da der Sensor in dieser Zeit keine neuen Werte liefert.
+Für den Wasserstand gilt diese Regel nicht, da er nur alle zehn Minuten und in Schritten von 5\,mm gemessen wird und daher auch über Stunden gleich bleiben kann.
+Beim Licht werden Werte von 0\,lx bei eingeschalteter Beleuchtung als Ausfall gewertet.
+Werte des Wasserstandssensors vor dem 02.11.2026 um 13:20~Uhr gelten als Testbetrieb, da der Sensor in dieser Zeit mehrfach umgebaut, angepasst und teils außerhalb der Box in einem Glas getestet wurde.\footnote{Bereinigungsregeln erarbeitet mit Claude Opus 5.5 (Anthropic).}
+
+Die Werte des Wasserstandssensors gelten ab dem 05.11.2026 um 8:44~Uhr als ungültig.
+Zu diesem Zeitpunkt sprang der Messwert innerhalb von zwei Stunden von 55 auf 65 und dann auf 40\,mm.
+Vier Pumpstöße mit zusammen etwa 212\,ml veränderten den Messwert anschließend nicht, und er blieb danach sechs Tage lang konstant bei 40\,mm.
+Manuelle Kontrollen des Teams ergaben im selben Zeitraum einen Wasserstand von etwa 55 bis 60\,mm.
+Ohne diesen Ausschluss läge der gemessene Wasserstand ab diesem Zeitpunkt zu 82,4\,\% unter dem Zielbereich und zu keinem Zeitpunkt darin, was den manuellen Kontrollen widerspricht.
+Tabelle~\ref{tab:bereinigung} fasst die Datenverfügbarkeit nach der Bereinigung zusammen.
+
+\begin{table}[!htbp]
+\centering
+\caption{Datenverfügbarkeit je Sensor nach der Bereinigung}
+\label{tab:bereinigung}
+\small
+\begin{tabular}{@{}p{4cm}rp{7.2cm}@{}}
+\toprule
+Sensor & gültig & Hauptgrund für ungültige Werte\\
+\midrule
+Temperatur (DHT22) & 96,5\,\% & Lücken im Betrieb\\
+Luftfeuchte (DHT22) & 96,4\,\% & Lücken im Betrieb, 49 Fehlwerte\\
+Luftdruck (BMP280) & 96,5\,\% & Lücken im Betrieb, 38 Fehlwerte\\
+CO\textsubscript{2} (MH-Z19B) & 93,9\,\% & 992 Minuten eingefrorener Wert\\
+Licht (BH1750) & 55,7\,\% & 8.937 Minuten eingefroren, 6.620 Minuten 0\,lx bei eingeschalteter LED\\
+Wasserstand (Grove) & 10,6\,\% & Testbetrieb bis 02.11., Sensorausfall ab dem 05.11.2026\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Die Klimasensoren liefern damit für über 93\,\% der Zeit gültige Werte.
+Die verbleibenden Lücken entstanden überwiegend in den ersten Tagen, in denen der Raspberry Pi für Umbauten zeitweise ausgeschaltet war.
+
+\section{Ergebnisse je Teilfrage}\label{sec:ergebnisse}
+
+\paragraph{Teilfrage 1}
+Die erste Teilfrage ist bereits in Abschnitt~\ref{sec:faktoren} beantwortet.
+Aus der Literatur ergibt sich ein Zielbereich von etwa 2 bis 5\,cm unter den Köpfchen für den Wasserstand und ein Richtwert von etwa 80\,\% für die Luftfeuchte.
+Abschnitt~\ref{sec:anforderungen} überführt beide in Zielbereiche von 50 bis 55\,mm im Behälter und 80 bis 85\,\% Luftfeuchte.
+
+\paragraph{Teilfrage 2, Wasserstand}
+Tabelle~\ref{tab:phasen} zeigt den Wasserstand in den Phasen der Bewässerung, Abbildung~\ref{fig:wasserstand} den zeitlichen Verlauf.
+
+\begin{table}[!ht]
+\centering
+\caption{Wasserstand je Phase der Bewässerung (gültige Sensorwerte)}
+\label{tab:phasen}
+\small
+\begin{tabular}{@{}p{3.4cm}p{2.6cm}rrrr@{}}
+\toprule
+Phase & Zeitraum & Dauer & im Ziel & Pumpstöße & manuelle Eingriffe\\
+\midrule
+Testbetrieb des Sensors & 30.10.--02.11. & 85\,h & -- & -- & --\\
+aktiv ohne Grenzen & 02.11. & 2,4\,h & 58,6\,\% & 13 & 1\\
+aktiv mit Grenzen & 02.11.--05.11. & 66\,h & 99,2\,\% & 4 & 0\\
+gesperrt & 05.11.--25.11. & 481\,h & Sensor ausgefallen & 8 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\textwidth]{graphics/abb_wasserstand_phasen.png}
+\caption[Wasserstand mit Phasen der Bewässerung, Pumpstößen und manuellen Kontrollen]{Wasserstand mit Phasen der Bewässerung, Pumpstößen und manuellen Kontrollen\footnotemark}
+\label{fig:wasserstand}
+\end{figure}
+\footnotetext{Eigene Darstellung.}
+
+Für die Zeit vor dem 02.11.2026 liegen keine gültigen Werte vor, da sich der Sensor noch im Testbetrieb befand.
+In der kurzen Phase ohne Sicherheitsgrenzen erreichte die Regelung den Zielwert in drei von vier Pumpserien.
+Eine Serie aus acht Stößen in Folge mit etwa 424\,ml überflutete die Box jedoch, sodass Wasser von Hand entnommen werden musste.
+
+Nach Einführung der Grenzen lag der Wasserstand 66~Stunden lang zu 99,2\,\% im Zielbereich, der Höchstwert betrug 65\,mm.
+Die Pumpe musste in dieser Zeit allerdings nicht eingreifen, da der Wasserstand im geschlossenen und feuchten Behälter kaum sank.
+Die vier Pumpstöße dieser Phase fielen erst nach dem Sensorausfall am Morgen des 05.11.2026 an.
+Die hohe Zielerreichung zeigt daher vor allem die Stabilität des Aufbaus und nur eingeschränkt die Wirksamkeit der Regelung.
+
+Ab dem 05.11.2026 sperrte sich die Bewässerung dreimal, nachdem vier Pumpstöße keine Veränderung des Messwerts bewirkt hatten.
+Da die manuellen Kontrollen in dieser Zeit einen Wasserstand von etwa 48 bis 55\,mm ergaben, lag die Ursache nicht in fehlendem Wasser, sondern im fehlerhaften Sensor.
+Die Sperre verhinderte damit, dass die Pumpe auf Grundlage falscher Messwerte weiter Wasser zuführte und die Box erneut überflutete.
+Bis zum Abbau wurde kein Wasser nachgefüllt.
+Um den ausgefallenen Sensor zu ersetzen, maß das Team den Wasserstand etwa zweimal pro Woche von Hand (Tabelle~\ref{tab:manuell_sensor} in Anhang~\ref{anh:datenauszug}).
+Die Messungen vom 09.11.\ bis zum 23.11.2026 ergaben 48, 50, 52, 55 und 57\,mm und lagen damit höchstens 3\,mm außerhalb des Zielbereichs.
+Der Sensor zeigte an denselben Tagen Werte zwischen 20 und 75\,mm und wich um bis zu 37\,mm ab.
+
+\paragraph{Teilfrage 2, Luftfeuchte}
+Die Luftfeuchte hängt stark vom Zustand des Gehäuses ab, wie Tabelle~\ref{tab:luftfeuchte} zeigt.
+
+\begin{table}[!htbp]
+\centering
+\caption{Luftfeuchte vor und nach dem Abdichten des Gehäuses}
+\label{tab:luftfeuchte}
+\small
+\begin{tabular}{@{}p{4.4cm}rrrr@{}}
+\toprule
+Zeitraum & Median & 80--85\,\% & 75--90\,\% & unter 70\,\%\\
+\midrule
+30.10.--03.11.\ (vor Abdichten) & 71,1\,\% & 10,8\,\% & 29,7\,\% & 46,9\,\%\\
+04.11.--25.11.\ (nach Abdichten) & 81,2\,\% & 47,9\,\% & 90,5\,\% & 0,8\,\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Vor dem Abdichten lag die Luftfeuchte trotz Vernebler fast die Hälfte der Zeit unter 70\,\%.
+Danach stieg der Median auf 81,2\,\%, und die Luftfeuchte lag nur noch 0,8\,\% der Zeit unter 70\,\%.
+Der enge Zielbereich von 80 bis 85\,\% wurde zu 47,9\,\% der Zeit erreicht, ein Bereich von 75 bis 90\,\% zu 90,5\,\%.
+Der Vernebler lief nach dem Abdichten nur noch 15,4\,\% der Zeit statt zuvor 33,0\,\%.
+Die Regelung hält die Luftfeuchte damit stabil in der Nähe des Ziels, trifft den schmalen Bereich aber nur etwa zur Hälfte.
+Ein Grund liegt in der Hysterese zwischen 80 und 85\,\%: Der Vernebler schaltet erst unterhalb von 80\,\% ein, sodass die Luftfeuchte regelmäßig knapp unter den Zielbereich sinkt.
+Die Temperatur lag mit einem Median von 19,8\,°C zu 99,9\,\% der Zeit zwischen 15 und 25\,°C.
+
+\paragraph{Zustand und Gewicht des Mooses}
+Das Moos wurde zu Beginn am 01.10.2026 und nach dem Abbau am 25.11.2026 gewogen.
+Zu Beginn wog es nach einer Minute vollständiger Sättigung in destilliertem Wasser 113\,g, am Ende nach einer Minute Abtropfen 118\,g.
+Das wassergesättigte Frischgewicht stieg damit um 5\,g oder etwa 4,4\,\%, was ein Hinweis auf Wachstum, aber kein Nachweis ist.
+Wie stark der Wassergehalt das Gewicht bestimmt, zeigt die Abfüllung selbst (Abbildung~\ref{fig:abfuellprotokoll} in Anhang~\ref{anh:datenauszug}), bei der das Moos innerhalb einer Minute von 48 auf 113\,g zunahm.
+Bereits geringe Unterschiede beim Sättigen oder Abtropfen können daher Abweichungen in der Größenordnung des gemessenen Zuwachses verursachen.
+Die Fotos vom 09.11.\ bis zum 25.11.2026 in Anhang~\ref{anh:fotos} zeigen über den gesamten Zeitraum eine überwiegend grüne Moosdecke ohne sichtbares Austrocknen.
+Beim Abbau am 25.11.2026 roch das Moos jedoch faulig, und Teststreifen zeigten einen pH-Wert von etwa 5 bis 6.
+Zusammen deuten die Beobachtungen darauf hin, dass das Moos unter den Bedingungen der Box nicht austrocknete und möglicherweise leicht zunahm.
+
+\paragraph{Teilfrage 3}
+Abbildung~\ref{fig:verfuegbarkeit} zeigt die Datenverfügbarkeit je Sensor und Tag zusammen mit der Luftfeuchte.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{graphics/abb_verfuegbarkeit.png}
+\caption[Anteil gültiger Messwerte je Sensor und Tag sowie Tagesmedian der Luftfeuchte]{Anteil gültiger Messwerte je Sensor und Tag sowie Tagesmedian der Luftfeuchte\footnotemark}
+\label{fig:verfuegbarkeit}
+\end{figure}
+\footnotetext{Eigene Darstellung.}
+
+Die Sensoren für Temperatur, Luftfeuchte, Luftdruck und CO\textsubscript{2} arbeiteten über den gesamten Zeitraum weitgehend zuverlässig.
+Ausgefallen sind die beiden Sensoren, die Feuchtigkeit am stärksten ausgesetzt waren.
+Der Lichtsensor meldete ab dem 05.11.2026 bis zu 8.500 Fehler pro Tag, lieferte zeitweise eingefrorene Werte und fiel am 19.11.2026 vollständig aus.
+Fotos vom 11.11.2026 zeigen deutliche Spuren von Korrosion an seiner Platine.
+Der Wasserstandssensor fiel ebenfalls am 05.11.2026 aus und lieferte danach Werte, die teils um mehr als 30\,mm von den manuellen Kontrollen abwichen.
+Schon vor dem Ausfall wich er bei manuellen Ablesungen um 10 bis 20\,mm ab.
+Nach dem Ausfall zeigte er am 06.11.\ und am 09.11.2026 jeweils 24~Stunden lang unverändert 40\,mm, während die Handmessungen etwa 55 und 48\,mm ergaben.
+Ab dem 11.11.2026 sprang der Messwert innerhalb weniger Minuten zwischen 10 und 75\,mm, obwohl kein Wasser nachgefüllt wurde.
+
+Beide Ausfälle begannen, kurz nachdem die Luftfeuchte nach dem Abdichten dauerhaft bei etwa 80\,\% lag.
+Dieser zeitliche Zusammenhang und die sichtbare Korrosion sprechen dafür, dass die feuchte Umgebung die kostengünstigen Sensoren geschädigt hat.
+Die Alarme in Grafana wiesen das Team auf Abweichungen und Ausfälle hin und ergänzten so die manuellen Kontrollen.
+
+\section{Beantwortung der Forschungsfrage und Einordnung in die Literatur}\label{sec:beantwortung}
+
+Tabelle~\ref{tab:erfuellung} fasst zusammen, inwieweit der Prototyp die Anforderungen erfüllt.
+
+\begin{table}[!htbp]
+\centering
+\caption{Erfüllung der Anforderungen}
+\label{tab:erfuellung}
+\footnotesize
+\begin{tabular}{@{}p{0.8cm}p{4.6cm}p{2cm}p{6.2cm}@{}}
+\toprule
+Nr. & Anforderung & Erfüllung & Begründung\\
+\midrule
+A1 & Wasserstand automatisch halten & teilweise & 99,2\,\% im Ziel, ohne dass die Pumpe eingreifen musste, danach Sensorausfall, manuell 48 bis 57\,mm\\
+A2 & Überfluten verhindern & erfüllt & nach Einführung der Grenzen keine Überflutung, Sperre bei fehlerhaften Werten\\
+A3 & Luftfeuchte automatisch halten & teilweise & 90,5\,\% zwischen 75 und 90\,\%, enger Zielbereich zu 47,9\,\%\\
+A4 & Bedingungen kontinuierlich erfassen & teilweise & Klimasensoren über 93\,\%, Licht 55,7\,\%, Wasserstand 10,6\,\%\\
+A5 & Bei Abweichungen alarmieren & erfüllt & Alarmregeln für Grenzwerte und Ausfälle eingerichtet, Benachrichtigungen erreichten das Team über Discord\\
+A6 & Geringe Kosten & erfüllt & etwa 250\,€ Materialkosten\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Die Forschungsfrage lässt sich damit wie folgt beantworten.
+Ein kostengünstiges Regelsystem für Wasserstand und Luftfeuchte lässt sich als Zweipunktregelung mit wenigen Sensoren, begrenzter Wassermenge je Durchlauf und einer Sperre bei unplausiblen Messwerten gestalten.
+Der Prototyp für etwa 250\,€ hielt Wasserstand und Luftfeuchte über weite Strecken des Betriebs in der Nähe der Zielbereiche, ohne dass von Hand nachgefüllt oder besprüht werden musste.
+Vollständig ohne manuelle Eingriffe gelang dies jedoch nicht, da nach einer Überflutung in der Aufbauphase Wasser von Hand entnommen werden musste.
+Die wesentliche Grenze des Systems liegt in der kostengünstigen Sensorik, die bei dauerhaft hoher Luftfeuchte innerhalb weniger Tage ausfiel.
+
+In Laborstudien wird bislang täglich von Hand gewässert.\footcite[Vgl.][S.~4]{liEffectsWaterTable2026}
+Der Prototyp zeigt, dass sich diese Bewässerung im Labormaßstab automatisieren lässt.
+Auch das tägliche Besprühen der Moosoberfläche lässt sich durch einen geregelten Vernebler ersetzen.\footcite[Vgl.][S.~4]{sunBalancingSolarIrradiance2025}
+Das Prinzip der Zweipunktregelung, das auf Produktionsflächen im Feld eingesetzt wird,\footcite[Vgl.][S.~7]{instituteofbotanyandlandscapeecologygreifswalduniversitypartnerinthegreifswaldmirecentregermanySphagnumFarmingSpecies2017} erweist sich auch im kleinen Maßstab als geeignet.
+Die Forderung nach einer automatisierten Kontrolle des Wasserstands\footcite[Vgl.][S.~145]{pouliotSphagnumFarmingLongterm2015a} lässt sich damit grundsätzlich auch für die Laborkultivierung erfüllen, sofern die Sensorik zuverlässig misst.
+Die Ausfälle im eigenen Betrieb bestätigen, dass die Sensorik bei automatisierten Aufbauten ein zentrales Risiko darstellt.\footcite[Vgl.][6\psq]{Mulotetal2015pdf}
